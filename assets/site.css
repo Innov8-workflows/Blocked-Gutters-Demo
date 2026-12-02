@@ -566,6 +566,10 @@ footer h4{font-family:var(--display);font-weight:700;color:var(--brand-lt);font-
 .acc-strip a{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:700;font-size:15px;color:var(--fg);transition:transform .2s ease}
 .acc-strip a:hover{transform:translateY(-2px)}
 .acc-strip img{width:52px;height:52px;object-fit:contain}
+.acc-strip-track{display:contents}
+.acc-strip-dup{display:none!important}
+@keyframes accStripSlide{to{transform:translateX(-50%)}}
+@media(max-width:680px) and (prefers-reduced-motion:reduce){.acc-strip--slide .wrap{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.acc-strip--slide .wrap::-webkit-scrollbar{display:none}.acc-strip--slide .acc-strip-track{animation:none!important;padding-inline:24px 0}.acc-strip.acc-strip--slide .acc-strip-track .acc-strip-dup{display:none!important}}
 
 .hero-award{display:inline-flex;align-items:center;gap:9px;align-self:center;margin-bottom:18px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.24);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);color:#fff;font-family:var(--font-display);font-weight:700;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;padding:8px 16px;border-radius:999px;transition:background .2s ease}
 .hero-award:hover{background:rgba(255,255,255,.18)}
@@ -589,6 +593,14 @@ footer h4{font-family:var(--display);font-weight:700;color:var(--brand-lt);font-
   .acc-strip .wrap{gap:12px 22px}
   .acc-strip-label{flex-basis:100%;text-align:center}
   .acc-strip img{width:44px;height:44px}
+  .acc-strip--slide{overflow:hidden}
+  .acc-strip--slide .wrap{display:block;padding-inline:0;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%)}
+  .acc-strip--slide .wrap>.acc-strip-label{display:block;margin-bottom:14px}
+  .acc-strip--slide .acc-strip-track{display:flex;align-items:center;width:max-content;animation:accStripSlide calc(var(--acc-n,5)*4.5s) linear infinite}
+  .acc-strip--slide .acc-strip-track>*{flex:none;margin-right:30px;white-space:nowrap}
+  .acc-strip--slide .acc-strip-dup{display:inline-flex!important}
+  .acc-strip--slide .acc-strip-track:hover,.acc-strip--slide .acc-strip-track:focus-within,.acc-strip--slide .acc-strip-track:active{animation-play-state:paused}
+  .acc-strip--slide a:hover{transform:none}
   .hero-award{font-size:10px;letter-spacing:.1em;padding:7px 13px}
 }
 
@@ -724,6 +736,26 @@ blockquote footer{background:none;padding:0}
 @media(max-width:1060px){.town-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:860px){.area-svc-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.town-grid{grid-template-columns:1fr}}
+.town-reviews{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:22px;align-items:start}
+.town-review{margin:0}
+.town-review p{margin:0;color:var(--ink);font-style:italic;line-height:1.6}
+.h-sec span[data-verbatim]{text-transform:none}
+.town-around{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(22px,4vw,48px);align-items:start}
+.town-facts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:18px 0 22px}
+.town-facts div{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.area-tint .town-facts div{background:var(--paper)}
+.town-facts dt{font-family:var(--display);font-weight:700;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.town-facts dd{margin:3px 0 0;font-family:var(--display);font-weight:700;color:var(--ink)}
+.town-near a.chip{text-decoration:none}
+.town-how{background:var(--ink);color:#fff;border-radius:var(--r-lg);padding:24px 22px}
+.town-how h3{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:1.1rem;margin:0 0 10px;color:#fff}
+.town-how p{color:var(--on-ink-muted);margin:0}
+.town-how .area-hub-link{margin-top:14px}
+.town-how .area-hub-link a{color:#fff;border-bottom-color:var(--brand)}
+.town-card h3 a{color:var(--ink)}
+.hub-not-listed a{font-family:var(--display);font-weight:700;color:var(--ink);border-bottom:1.5px solid var(--ink)}
+@media(max-width:860px){.town-reviews,.town-around{grid-template-columns:1fr}}
+@media(max-width:460px){.town-facts{grid-template-columns:1fr}}
 .see-all{display:flex;justify-content:center;margin-top:40px}
 .about-page .about-grid{align-items:start}
 .about-collage{position:relative;padding:0 0 64px}
