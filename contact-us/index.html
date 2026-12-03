@@ -69,7 +69,7 @@
   <a href="/Blocked-Gutters-Demo/contact-us/">Contact</a>
   <a class="btn btn-brand" href="tel:01372602318" data-track="call">Call 01372 602318</a>
 </div>
-<section class="page-head" style="background-image:linear-gradient(90deg,rgba(var(--ink-rgb),.93) 0%,rgba(var(--ink-rgb),.8) 50%,rgba(var(--ink-rgb),.55) 100%),url('/Blocked-Gutters-Demo/assets/page-hero-contact.webp');background-position:center 50%">
+<section class="page-head" style="background-image:linear-gradient(90deg,rgba(var(--ink-rgb),.93) 0%,rgba(var(--ink-rgb),.8) 50%,rgba(var(--ink-rgb),.55) 100%),url('/Blocked-Gutters-Demo/assets/page-hero-contact.webp');background-position:center 35%">
   <div class="wrap">
     <div class="crumbs" data-boiler><a href="/Blocked-Gutters-Demo/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Contact</span></div>
     <span class="eyebrow on-dark">Get In Touch</span>
@@ -95,21 +95,22 @@
   <div class="wrap qf-wrap">
     <div class="qf-head">
       <span class="eyebrow on-dark">Instant Quote</span>
-      <h2 class="h-sec">Your Fixed Price for a Gutter Clear</h2>
-      <p class="qf-lead">Answer three quick questions about your property and see your fixed price straight away. All prices include VAT.</p>
+      <h2 class="h-sec">Get Your Fixed Quote for a Gutter Clear</h2>
+      <p class="qf-lead">Answer three quick questions about your property, add your details, and we'll come back to you with a fixed quote. It takes under a minute.</p>
       <div class="qf-hello">
         <img src="/Blocked-Gutters-Demo/assets/kieran-manser-owner-1.webp" alt="Kieran, director of Blocked Gutters" width="1024" height="1024" loading="lazy">
-        <p>Hi, I'm <strong>Kieran</strong>, director of <strong>Blocked Gutters Ltd</strong>. Tell me about your property and you'll have a fixed price in under a minute.</p>
+        <p>Hi, I'm <strong>Kieran</strong>, director of <strong>Blocked Gutters Ltd</strong>. Tell me about your property and I'll send you a fixed quote. Press play to hear how it works.</p>
       </div>
     </div>
+    <figure class="qf-video"><video src="/Blocked-Gutters-Demo/media/owner-intro.mp4" poster="/Blocked-Gutters-Demo/assets/home/owner-intro-poster.webp" controls playsinline preload="none" aria-label="Kieran from Blocked Gutters explains the instant quote, 39 seconds, with sound"></video></figure>
     <div class="qf-card">
-      <div class="qf-progress" aria-hidden="true"><span id="qfP1"></span><span id="qfP2"></span><span id="qfP3"></span><span id="qfP4"></span><span id="qfP5"></span></div>
-      <p class="qf-count" id="qfCount">Step 1 of 5</p>
+      <div class="qf-progress" aria-hidden="true"><span id="qfP1"></span><span id="qfP2"></span><span id="qfP3"></span><span id="qfP4"></span></div>
+      <p class="qf-count" id="qfCount">Step 1 of 4</p>
       <div id="qfHost" data-wa="447931902710" data-tel="01372602318" data-phone="01372 602318" data-email="info@blockedgutters.co.uk" data-owner="Kieran">
-        <noscript><p class="qf-sub">The instant quote needs JavaScript. Call 01372 602318 or use the form below and we'll send you a fixed price.</p></noscript>
+        <noscript><p class="qf-sub">The instant quote needs JavaScript. Call 01372 602318 or use the form below and we'll send you a fixed quote.</p></noscript>
       </div>
     </div>
-    <p class="qf-foot">For roof cleaning, UPVC cleaning, new gutters, fascias and soffits, or anything over two storeys, call us or use the form below.</p>
+    <p class="qf-foot">For roof cleaning, UPVC cleaning, new gutters, fascias and soffits, or anything over two storeys, call us on <a href="tel:01372602318" data-track="call">01372 602318</a> or use the contact form.</p>
   </div>
 </section>
 <script src="/Blocked-Gutters-Demo/assets/quote.js" defer></script>
@@ -244,6 +245,24 @@ document.querySelectorAll(".ba-pair").forEach(function(ba){
   ba.addEventListener("pointerdown",function(e){drag=true;ba.setPointerCapture(e.pointerId);set(e.clientX)});
   ba.addEventListener("pointermove",function(e){if(drag)set(e.clientX)});
   ["pointerup","pointercancel"].forEach(function(t){ba.addEventListener(t,function(){drag=false})});
+});
+document.querySelectorAll("[data-tr]").forEach(function(tr){
+  var track=tr.querySelector(".tr-track"),ctrls=tr.querySelector(".tr-ctrls"),hold=false;
+  var step=function(){var c=track.querySelector(".tr-card");return c?c.getBoundingClientRect().width+18:track.clientWidth};
+  var end=function(){return track.scrollLeft+track.clientWidth>=track.scrollWidth-4};
+  var move=function(d){if(d>0&&end())track.scrollTo({left:0,behavior:"smooth"});else if(d<0&&track.scrollLeft<4)track.scrollTo({left:track.scrollWidth,behavior:"smooth"});else track.scrollBy({left:d*step(),behavior:"smooth"})};
+  tr.querySelector("[data-tr-prev]").addEventListener("click",function(){move(-1)});
+  tr.querySelector("[data-tr-next]").addEventListener("click",function(){move(1)});
+  var fit=function(){ctrls.hidden=track.scrollWidth<=track.clientWidth+4;
+    track.querySelectorAll(".tr-card").forEach(function(card){var p=card.querySelector("p"),b=card.querySelector(".tr-more");
+      if(card.classList.contains("open"))return;
+      var over=p.scrollHeight>p.clientHeight+2;
+      if(over&&!b){b=document.createElement("button");b.type="button";b.className="tr-more";b.textContent="Read more";b.addEventListener("click",function(){var o=card.classList.toggle("open");b.textContent=o?"Show less":"Read more"});p.insertAdjacentElement("afterend",b)}
+      else if(!over&&b)b.remove()})};
+  fit();window.addEventListener("resize",fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+  ["pointerenter","focusin","touchstart"].forEach(function(t){tr.addEventListener(t,function(){hold=true},{passive:true})});
+  ["pointerleave","focusout"].forEach(function(t){tr.addEventListener(t,function(){hold=false})});
+  setInterval(function(){if(hold||document.hidden||ctrls.hidden)return;var r=tr.getBoundingClientRect();if(r.bottom<0||r.top>window.innerHeight)return;move(1)},6000);
 });
 })();
 </script>

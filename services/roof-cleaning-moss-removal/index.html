@@ -99,7 +99,7 @@
 <section class="sec s-light" style="background:var(--paper)">
   <div class="wrap two-col">
     <div class="prose">
-      <div data-prov="d-roof ph-m158 ph-m157"><h2>Super Heated Steam, Then Biocide</h2><blockquote class="svc-quote"><p>"We use super heated steam to remove the moss in a non abrasive method, then apply and power biocide which keeps the moss from regrowing. We give a 5 year moss free guarantee."</p><footer>Kieran, in our own words</footer></blockquote><p>Steam lifts the moss without blasting the tiles the way a cold high pressure washer can. The biocide goes on afterwards and is what keeps the roof clean for longer. The timelapse and the slider below show two roofs going from dark with moss back to red tiles.</p><figure class="svc-video" data-media-id="m94" data-media-role="video"><video src="/Blocked-Gutters-Demo/media/ba1.mp4" poster="/Blocked-Gutters-Demo/assets/home/ba1-poster.webp" muted playsinline loop preload="none" controls aria-label="Timelapse of a mossy tiled roof cleaned with a long pole until the red tiles show"></video><figcaption>Timelapse of a mossy tiled roof cleaned with a long pole until the red tiles show</figcaption></figure><div class="ba-pair" style="aspect-ratio:600/1080" data-media-id="m157" data-media-role="pair">
+      <div data-prov="d-roof ph-m158 ph-m157"><h2>Super Heated Steam, Then Biocide</h2><blockquote class="svc-quote"><p>"We use super heated steam to remove the moss in a non abrasive method, then apply and power biocide which keeps the moss from regrowing. We give a 5 year moss free guarantee."</p><footer>Kieran, in our own words</footer></blockquote><p>Steam lifts the moss without blasting the tiles the way a cold high pressure washer can. The biocide goes on afterwards and is what keeps the roof clean for longer. The timelapse and the slider below show two roofs going from dark with moss back to red tiles.</p><figure class="svc-video" data-media-id="m94" data-media-role="video"><video src="/Blocked-Gutters-Demo/media/ba1.mp4" poster="/Blocked-Gutters-Demo/assets/home/ba1-poster.webp" muted playsinline loop preload="none" controls aria-label="Timelapse of a mossy tiled roof cleaned with a long pole until the red tiles show"></video><figcaption>Timelapse of a mossy tiled roof cleaned with a long pole until the red tiles show</figcaption></figure><figure class="svc-video" data-media-id="m203" data-media-role="video"><video src="/Blocked-Gutters-Demo/media/c-roof.mp4" poster="/Blocked-Gutters-Demo/assets/home/c-roof-poster.webp" muted playsinline loop preload="none" controls aria-label="A tiled roof being treated from the ground with a long pole"></video><figcaption>A tiled roof being treated from the ground with a long pole</figcaption></figure><div class="ba-pair" style="aspect-ratio:600/1080" data-media-id="m157" data-media-role="pair">
         <img src="/Blocked-Gutters-Demo/assets/roof-cleaning-tiled-red-after-1.webp" alt="After: The same tiled roof cleaned back to red" loading="lazy" data-media-id="m157" data-media-role="pair" draggable="false">
         <div class="ba-after-wrap"><img src="/Blocked-Gutters-Demo/assets/roof-cleaning-dark-mossy-tiled-before-1.webp" alt="Before: Dark mossy tiled roof being worked from the ground with a long pole" loading="lazy" data-media-id="m158" data-media-role="pair" draggable="false"></div>
         <span class="ba-tag b">Before</span><span class="ba-tag a">After</span>
@@ -214,6 +214,24 @@ document.querySelectorAll(".ba-pair").forEach(function(ba){
   ba.addEventListener("pointerdown",function(e){drag=true;ba.setPointerCapture(e.pointerId);set(e.clientX)});
   ba.addEventListener("pointermove",function(e){if(drag)set(e.clientX)});
   ["pointerup","pointercancel"].forEach(function(t){ba.addEventListener(t,function(){drag=false})});
+});
+document.querySelectorAll("[data-tr]").forEach(function(tr){
+  var track=tr.querySelector(".tr-track"),ctrls=tr.querySelector(".tr-ctrls"),hold=false;
+  var step=function(){var c=track.querySelector(".tr-card");return c?c.getBoundingClientRect().width+18:track.clientWidth};
+  var end=function(){return track.scrollLeft+track.clientWidth>=track.scrollWidth-4};
+  var move=function(d){if(d>0&&end())track.scrollTo({left:0,behavior:"smooth"});else if(d<0&&track.scrollLeft<4)track.scrollTo({left:track.scrollWidth,behavior:"smooth"});else track.scrollBy({left:d*step(),behavior:"smooth"})};
+  tr.querySelector("[data-tr-prev]").addEventListener("click",function(){move(-1)});
+  tr.querySelector("[data-tr-next]").addEventListener("click",function(){move(1)});
+  var fit=function(){ctrls.hidden=track.scrollWidth<=track.clientWidth+4;
+    track.querySelectorAll(".tr-card").forEach(function(card){var p=card.querySelector("p"),b=card.querySelector(".tr-more");
+      if(card.classList.contains("open"))return;
+      var over=p.scrollHeight>p.clientHeight+2;
+      if(over&&!b){b=document.createElement("button");b.type="button";b.className="tr-more";b.textContent="Read more";b.addEventListener("click",function(){var o=card.classList.toggle("open");b.textContent=o?"Show less":"Read more"});p.insertAdjacentElement("afterend",b)}
+      else if(!over&&b)b.remove()})};
+  fit();window.addEventListener("resize",fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+  ["pointerenter","focusin","touchstart"].forEach(function(t){tr.addEventListener(t,function(){hold=true},{passive:true})});
+  ["pointerleave","focusout"].forEach(function(t){tr.addEventListener(t,function(){hold=false})});
+  setInterval(function(){if(hold||document.hidden||ctrls.hidden)return;var r=tr.getBoundingClientRect();if(r.bottom<0||r.top>window.innerHeight)return;move(1)},6000);
 });
 })();
 </script>

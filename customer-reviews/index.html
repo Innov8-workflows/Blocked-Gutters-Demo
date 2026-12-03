@@ -292,6 +292,24 @@ document.querySelectorAll(".ba-pair").forEach(function(ba){
   ba.addEventListener("pointermove",function(e){if(drag)set(e.clientX)});
   ["pointerup","pointercancel"].forEach(function(t){ba.addEventListener(t,function(){drag=false})});
 });
+document.querySelectorAll("[data-tr]").forEach(function(tr){
+  var track=tr.querySelector(".tr-track"),ctrls=tr.querySelector(".tr-ctrls"),hold=false;
+  var step=function(){var c=track.querySelector(".tr-card");return c?c.getBoundingClientRect().width+18:track.clientWidth};
+  var end=function(){return track.scrollLeft+track.clientWidth>=track.scrollWidth-4};
+  var move=function(d){if(d>0&&end())track.scrollTo({left:0,behavior:"smooth"});else if(d<0&&track.scrollLeft<4)track.scrollTo({left:track.scrollWidth,behavior:"smooth"});else track.scrollBy({left:d*step(),behavior:"smooth"})};
+  tr.querySelector("[data-tr-prev]").addEventListener("click",function(){move(-1)});
+  tr.querySelector("[data-tr-next]").addEventListener("click",function(){move(1)});
+  var fit=function(){ctrls.hidden=track.scrollWidth<=track.clientWidth+4;
+    track.querySelectorAll(".tr-card").forEach(function(card){var p=card.querySelector("p"),b=card.querySelector(".tr-more");
+      if(card.classList.contains("open"))return;
+      var over=p.scrollHeight>p.clientHeight+2;
+      if(over&&!b){b=document.createElement("button");b.type="button";b.className="tr-more";b.textContent="Read more";b.addEventListener("click",function(){var o=card.classList.toggle("open");b.textContent=o?"Show less":"Read more"});p.insertAdjacentElement("afterend",b)}
+      else if(!over&&b)b.remove()})};
+  fit();window.addEventListener("resize",fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+  ["pointerenter","focusin","touchstart"].forEach(function(t){tr.addEventListener(t,function(){hold=true},{passive:true})});
+  ["pointerleave","focusout"].forEach(function(t){tr.addEventListener(t,function(){hold=false})});
+  setInterval(function(){if(hold||document.hidden||ctrls.hidden)return;var r=tr.getBoundingClientRect();if(r.bottom<0||r.top>window.innerHeight)return;move(1)},6000);
+});
 })();
 </script>
 <script src="/Blocked-Gutters-Demo/assets/home-sections.js" defer></script>

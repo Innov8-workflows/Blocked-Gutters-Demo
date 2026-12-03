@@ -216,7 +216,8 @@ header.nav{position:sticky;top:0;z-index:60;background:var(--ink);border-bottom:
 
 .hero{position:relative;height:min(88vh,760px);min-height:520px;overflow:hidden;background:var(--ink)}
 
-.hero-media{position:absolute;inset:0;z-index:0;background:var(--ink) center/cover no-repeat}
+.hero-media{position:absolute;inset:0;z-index:0;background:var(--ink) center/cover no-repeat;background-image:var(--poster-d,none)}
+@media (max-width:900px),(orientation:portrait){.hero-media{background-image:var(--poster-m,var(--poster-d,none))}}
 .hero-clip{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;z-index:0;transition:opacity .9s ease}
 .hero-clip.under{opacity:1;z-index:1}
 .hero-clip.top{opacity:1;z-index:2}
@@ -272,6 +273,14 @@ header.nav{position:sticky;top:0;z-index:60;background:var(--ink);border-bottom:
 .case .ba-split,.case:hover .ba-split{transform:none}
 
 .vids{background:var(--paper-2)}
+.clip-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:48px auto 0}
+.clip{margin:0;border-radius:var(--r);overflow:hidden;background:var(--ink-1);box-shadow:var(--sh-lg);display:flex;flex-direction:column}
+.clip video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:var(--ink-1)}
+.clip figcaption{padding:14px 16px 16px;color:#fff;font-family:var(--display);font-weight:700;font-size:1rem;line-height:1.25}
+.clip figcaption small{display:block;font-family:var(--sans);font-weight:400;font-size:.84rem;opacity:.82;margin-top:4px;line-height:1.4}
+.vids .see-all{margin-top:34px;text-align:center}
+@media(max-width:1000px){.clip-grid{grid-template-columns:1fr 1fr;max-width:640px}}
+@media(max-width:600px){.clip-grid{gap:12px;margin-top:34px}.clip figcaption{padding:11px 12px 13px;font-size:.92rem}.clip figcaption small{font-size:.78rem}}
 .vid-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:48px auto 0;max-width:980px}
 .vid{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:var(--r);overflow:hidden;background:var(--ink-1);cursor:pointer;box-shadow:var(--sh-lg);font:inherit}
 .vid img,.vid iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
@@ -570,6 +579,62 @@ footer h4{font-family:var(--display);font-weight:700;color:var(--brand-lt);font-
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://innov8-workflows.github.io/Blocked-Gutters-Demo/og-home.jpg">
 <meta name="robots" content="noindex, nofollow">
+<style>.qf{background:var(--ink);color:#fff}
+.qf-wrap{max-width:1040px;display:grid;grid-template-columns:minmax(0,1fr) 250px;column-gap:36px;align-items:start}
+.qf-head{grid-column:1;grid-row:1}
+.qf-card{grid-column:1;grid-row:2}
+.qf-foot{grid-column:1;grid-row:3}
+.qf-foot a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.qf-video{grid-column:2;grid-row:1 / span 2;margin:0;position:sticky;top:110px;border-radius:var(--r-lg);overflow:hidden;border:1px solid rgba(255,255,255,.14);background:#000;box-shadow:0 24px 60px -30px rgba(0,0,0,.8)}
+.qf-video video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#000}
+@media(max-width:900px){.qf-wrap{display:block}.qf-video{position:static;max-width:240px;margin:22px auto 0}}
+.qf-head .h-sec{color:#fff}
+.qf-lead{color:var(--on-ink-2);max-width:60ch;margin-top:10px}
+.qf-hello{display:flex;align-items:center;gap:16px;margin-top:22px;padding:14px 18px;background:var(--ink-1);border:1px solid rgba(255,255,255,.1);border-left:3px solid var(--brand);border-radius:var(--r)}
+.qf-hello img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 20%;flex:0 0 auto;border:2px solid var(--brand)}
+.qf-hello p{color:var(--on-ink-2);margin:0;font-size:.98rem}
+.qf-hello strong{color:#fff}
+.qf-card{margin-top:22px;background:var(--ink-1);border:1px solid rgba(255,255,255,.1);border-radius:var(--r-lg);padding:clamp(18px,3.4vw,32px);scroll-margin-top:96px}
+.qf-progress{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.qf-progress span{height:5px;border-radius:5px;background:rgba(255,255,255,.14)}
+.qf-progress span.on{background:var(--brand)}
+.qf-count{font-family:var(--display);font-weight:700;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--on-ink-2);margin:14px 0 14px}
+.qf-card h3{font-family:var(--display);font-weight:800;font-size:clamp(1.3rem,3.4vw,1.75rem);line-height:1.15;color:#fff;margin:0 0 6px}
+.qf-note{font-family:var(--display);font-weight:700;font-size:.8rem;color:var(--brand-lt);margin:0 0 8px}
+.qf-sub{color:var(--on-ink-2);margin:0 0 18px}
+.qf-sub a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.qf-opts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.qf-opt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:14px 16px;background:var(--ink-2);border:2px solid rgba(255,255,255,.12);border-radius:var(--r);color:#fff;font:inherit;cursor:pointer;transition:border-color .15s,background .15s;min-height:64px}
+.qf-opt:hover,.qf-opt:focus-visible{border-color:var(--brand-lt);outline:none}
+.qf-opt.on{border-color:var(--brand);background:rgba(var(--brand-rgb),.14)}
+.qf-ic{display:block;width:100%;color:rgba(255,255,255,.55);margin-bottom:6px}
+.qf-ic svg{display:block;width:100%;height:auto;max-height:76px}
+.qf-ic .hi{stroke:var(--brand);fill:rgba(var(--brand-rgb),.18)}
+.qf-name{font-family:var(--display);font-weight:800;font-size:1.02rem}
+.qf-desc{color:var(--on-ink-2);font-size:.86rem}
+.qf-areas .qf-opt{flex-direction:row;align-items:center;gap:14px}
+.qf-pc{font-family:var(--display);font-weight:800;font-size:1.5rem;color:var(--brand);min-width:2.2em}
+.qf-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px}
+.qf-nav--stack{flex-direction:column;align-items:stretch}
+.qf-nav .btn{justify-content:center}
+.qf-ghost{background:none;border:1px solid rgba(255,255,255,.25);color:#fff;font:inherit;font-family:var(--display);font-weight:700;padding:12px 18px;border-radius:999px;cursor:pointer}
+.qf-ghost:hover{border-color:#fff}
+.qf-price{text-align:center}
+.qf-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.qf-chips span{font-family:var(--display);font-weight:700;font-size:.8rem;padding:6px 12px;border-radius:999px;background:var(--ink-2);border:1px solid rgba(255,255,255,.14)}
+.qf-chips .hl{background:rgba(var(--brand-rgb),.18);border-color:var(--brand);color:#fff}
+.qf-field{margin:0 0 14px}
+.qf-field label,.qf-addr legend{display:block;font-family:var(--display);font-weight:700;font-size:.86rem;color:#fff;margin:0 0 6px}
+.qf-field input,.qf-field select{width:100%;padding:13px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:var(--ink-2);color:#fff;font:inherit;font-size:16px}
+.qf-field input:focus,.qf-field select:focus{outline:2px solid var(--brand);outline-offset:1px}
+.qf-field input.bad,.qf-field select.bad{border-color:#ff8a7a}
+.qf-addr{border:1px solid rgba(255,255,255,.12);border-radius:var(--r);padding:14px 14px 2px;margin:0 0 14px}
+.qf-addr legend{padding:0 6px}
+.qf-hint{color:var(--on-ink-2);font-size:.84rem;font-weight:400;margin:8px 0 0}
+.qf-warn{color:#ffd08a;font-size:.86rem;margin:-6px 0 14px}
+.qf-err{color:#ff8a7a;font-weight:600;margin:0}
+.qf-foot{color:var(--on-ink-2);font-size:.92rem;margin:18px 0 0}
+@media(max-width:560px){.qf-opts{gap:9px}.qf-opt{padding:12px}.qf-name{font-size:.95rem}.qf-desc{font-size:.8rem}.qf-areas{grid-template-columns:1fr}.qf-hello{align-items:flex-start}.qf-nav .btn{flex:1}}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://innov8-workflows.github.io/Blocked-Gutters-Demo/#website","url":"https://innov8-workflows.github.io/Blocked-Gutters-Demo/","name":"Blocked Gutters Ltd","publisher":{"@id":"https://innov8-workflows.github.io/Blocked-Gutters-Demo/#business"}},{"@type":"HomeAndConstructionBusiness","@id":"https://innov8-workflows.github.io/Blocked-Gutters-Demo/#business","name":"Blocked Gutters Ltd","legalName":"Blocked Gutters Ltd","url":"https://innov8-workflows.github.io/Blocked-Gutters-Demo/","telephone":"+441372602318","email":"info@blockedgutters.co.uk","image":"https://innov8-workflows.github.io/Blocked-Gutters-Demo/assets/logo.webp","logo":"https://innov8-workflows.github.io/Blocked-Gutters-Demo/assets/logo.webp","founder":{"@type":"Person","name":"Kieran Manser"},"numberOfEmployees":{"@type":"QuantitativeValue","value":4},"address":{"@type":"PostalAddress","streetAddress":"Parkview Way","addressLocality":"Epsom","addressRegion":"Surrey","postalCode":"KT19 8FA","addressCountry":"GB"},"geo":{"@type":"GeoCoordinates","latitude":51.3326,"longitude":-0.2678},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"08:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"09:00","closes":"17:00"}],"areaServed":[{"@type":"City","name":"Epsom"},{"@type":"City","name":"Kingston upon Thames"},{"@type":"City","name":"New Malden"},{"@type":"City","name":"Worcester Park"},{"@type":"City","name":"Surbiton"},{"@type":"City","name":"Tolworth"},{"@type":"City","name":"Thames Ditton"},{"@type":"City","name":"East Molesey"},{"@type":"City","name":"West Molesey"},{"@type":"City","name":"Chessington"},{"@type":"City","name":"Esher"},{"@type":"City","name":"Claygate"},{"@type":"City","name":"Hinchley Wood"},{"@type":"City","name":"Cobham"},{"@type":"City","name":"Walton-on-Thames"},{"@type":"City","name":"Hersham"},{"@type":"City","name":"Weybridge"},{"@type":"City","name":"St George's Hill"},{"@type":"City","name":"Byfleet"},{"@type":"City","name":"Chertsey"},{"@type":"City","name":"Tadworth"},{"@type":"City","name":"Kingswood"},{"@type":"City","name":"Burgh Heath"},{"@type":"City","name":"Ashtead"},{"@type":"City","name":"Leatherhead"},{"@type":"City","name":"Fetcham"},{"@type":"City","name":"Oxshott"},{"@type":"City","name":"Bookham"},{"@type":"City","name":"Effingham"},{"@type":"City","name":"East Horsley"},{"@type":"City","name":"West Horsley"},{"@type":"City","name":"Sutton"},{"@type":"City","name":"Cheam"},{"@type":"City","name":"Belmont"},{"@type":"City","name":"Morden"},{"@type":"City","name":"Carshalton"},{"@type":"City","name":"Wallington"},{"@type":"City","name":"Banstead"},{"@type":"City","name":"Wimbledon"},{"@type":"City","name":"Colliers Wood"},{"@type":"City","name":"Merton"},{"@type":"City","name":"Raynes Park"},{"@type":"City","name":"Croydon"},{"@type":"City","name":"Caterham"},{"@type":"City","name":"Coulsdon"},{"@type":"City","name":"Redhill"},{"@type":"City","name":"Reigate"},{"@type":"City","name":"Betchworth"},{"@type":"City","name":"Dorking"},{"@type":"City","name":"Horley"},{"@type":"City","name":"Godstone"},{"@type":"City","name":"Crawley"},{"@type":"City","name":"Horsham"},{"@type":"City","name":"East Grinstead"},{"@type":"City","name":"Guildford"},{"@type":"City","name":"Godalming"},{"@type":"City","name":"Woking"},{"@type":"City","name":"Send"},{"@type":"City","name":"Twickenham"},{"@type":"City","name":"Richmond"},{"@type":"City","name":"Kew"},{"@type":"City","name":"Teddington"},{"@type":"City","name":"Hampton"},{"@type":"City","name":"Sunbury-on-Thames"},{"@type":"City","name":"Shepperton"}],"sameAs":["https://maps.google.com/?cid=3140245860490022289","https://www.checkatrade.com/trades/blockedgutters","https://www.checkatrade.com/trades/blockedguttersroofandguttercleaning","https://www.facebook.com/infoblockedgutters/","https://www.instagram.com/blocked_gutters/","https://www.youtube.com/@blockedguttersltd3160"],"contactPoint":[{"@type":"ContactPoint","contactType":"customer service","telephone":"+441372602318","email":"info@blockedgutters.co.uk","areaServed":"GB","availableLanguage":"English"}]},{"@type":"WebPage","@id":"https://innov8-workflows.github.io/Blocked-Gutters-Demo/#page","url":"https://innov8-workflows.github.io/Blocked-Gutters-Demo/","name":"Blocked Gutters Ltd | Gutter Cleaning in Epsom and Surrey","description":"Gutter clearing, downpipes, new UPVC gutters, fascias and soffits and roof moss removal across Epsom, Surrey and Sussex. Free no obligation quotes.","isPartOf":{"@id":"https://innov8-workflows.github.io/Blocked-Gutters-Demo/#website"},"about":{"@id":"https://innov8-workflows.github.io/Blocked-Gutters-Demo/#business"}}]}</script>
 </head>
 <body>
@@ -620,11 +685,9 @@ footer h4{font-family:var(--display);font-weight:700;color:var(--brand-lt);font-
 </div>
 
 <section class="hero" id="top">
-  <div class="hero-media" id="heroMedia" style="background-image:url('/Blocked-Gutters-Demo/assets/home/h1-poster.webp')">
-    <video class="hero-clip top" src="media/h1.mp4" autoplay muted playsinline preload="auto" aria-hidden="true"></video>
-    <video class="hero-clip" src="media/h2.mp4" style="object-position:60% 50%" muted playsinline preload="metadata" aria-hidden="true"></video>
-    <video class="hero-clip" src="media/h3.mp4" muted playsinline preload="metadata" aria-hidden="true"></video>
-    <video class="hero-clip" src="media/h4.mp4" style="object-position:55% 50%" muted playsinline preload="metadata" aria-hidden="true"></video>
+
+  <div class="hero-media" id="heroMedia" style="--poster-d:url('/Blocked-Gutters-Demo/assets/home/hero-d-poster.webp');--poster-m:url('/Blocked-Gutters-Demo/assets/home/hero-m-poster.webp')">
+    <video class="hero-clip top" data-d="media/hero-d.mp4" data-m="media/hero-m.mp4" muted loop playsinline preload="auto" aria-hidden="true"></video>
   </div>
   <div class="hero-content">
     <div class="wrap">
@@ -632,7 +695,7 @@ footer h4{font-family:var(--display);font-weight:700;color:var(--brand-lt);font-
       <h1 class="hero-title"><span class="hero-logo" style="background-image:var(--a-logo-webp);--hero-logo-ratio:1076/344" role="img" aria-label="Blocked Gutters Ltd"></span><span class="hero-tag">Gutter Cleaning in <em>Epsom</em>, <em>Surrey</em> and Sussex</span></h1>
       <p class="sub">Gutter clearing, roof moss removal and new UPVC gutters, fascias and soffits, with 744 customer reviews across Google and Checkatrade.</p>
       <div class="hero-actions">
-        <a class="btn btn-brand" href="#contact">
+        <a class="btn btn-brand" href="#instant-quote">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="m9 15 2 2 4-4"/></svg>
           Get a Free Quote
         </a>
@@ -743,6 +806,30 @@ footer h4{font-family:var(--display);font-weight:700;color:var(--brand-lt);font-
   </div>
 </section>
 
+<section class="qf pad" id="instant-quote">
+  <div class="wrap qf-wrap">
+    <div class="qf-head">
+      <span class="eyebrow on-dark">Instant Quote</span>
+      <h2 class="h-sec">Get Your Fixed Quote for a Gutter Clear</h2>
+      <p class="qf-lead">Answer three quick questions about your property, add your details, and we'll come back to you with a fixed quote. It takes under a minute.</p>
+      <div class="qf-hello">
+        <img src="/Blocked-Gutters-Demo/assets/kieran-manser-owner-1.webp" alt="Kieran, director of Blocked Gutters" width="1024" height="1024" loading="lazy">
+        <p>Hi, I'm <strong>Kieran</strong>, director of <strong>Blocked Gutters Ltd</strong>. Tell me about your property and I'll send you a fixed quote. Press play to hear how it works.</p>
+      </div>
+    </div>
+    <figure class="qf-video"><video src="/Blocked-Gutters-Demo/media/owner-intro.mp4" poster="/Blocked-Gutters-Demo/assets/home/owner-intro-poster.webp" controls playsinline preload="none" aria-label="Kieran from Blocked Gutters explains the instant quote, 39 seconds, with sound"></video></figure>
+    <div class="qf-card">
+      <div class="qf-progress" aria-hidden="true"><span id="qfP1"></span><span id="qfP2"></span><span id="qfP3"></span><span id="qfP4"></span></div>
+      <p class="qf-count" id="qfCount">Step 1 of 4</p>
+      <div id="qfHost" data-wa="447931902710" data-tel="01372602318" data-phone="01372 602318" data-email="info@blockedgutters.co.uk" data-owner="Kieran">
+        <noscript><p class="qf-sub">The instant quote needs JavaScript. Call 01372 602318 or use the form below and we'll send you a fixed quote.</p></noscript>
+      </div>
+    </div>
+    <p class="qf-foot">For roof cleaning, UPVC cleaning, new gutters, fascias and soffits, or anything over two storeys, call us on <a href="tel:01372602318" data-track="call">01372 602318</a> or use the contact form.</p>
+  </div>
+</section>
+<script src="/Blocked-Gutters-Demo/assets/quote.js" defer></script>
+
 <section class="ba pad" id="ba">
   <div class="wrap center">
     <span class="eyebrow">See The Difference</span>
@@ -832,17 +919,18 @@ footer h4{font-family:var(--display);font-weight:700;color:var(--brand-lt);font-
 
 <section class="vids pad" id="videos">
   <div class="wrap center">
-    <span class="eyebrow">Watch Us Work</span>
-    <h2 class="h-sec">The Work on Video</h2>
-    <p class="lead">Short clips from our YouTube channel: steam roof cleaning, gutter cleaning and a customer testimony.</p>
+    <span class="eyebrow">Seen This at Home?</span>
+    <h2 class="h-sec">What a Blocked Gutter Does in the Rain</h2>
+    <p class="lead">Clips from our own jobs: water pouring over the gutter instead of down the pipe, what was inside one downpipe, and a roof being treated.</p>
   </div>
   <div class="wrap">
-    <div class="vid-grid">
-      <button type="button" class="vid" data-yt="Oc8Bv6nObI8" aria-label="Play video: Roof Steam Cleaning"><img src="/Blocked-Gutters-Demo/assets/home/v-steam1.webp" alt="" loading="lazy"><span class="vid-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="vid-cap">Roof Steam Cleaning<small>15 seconds</small></span></button>
-      <button type="button" class="vid" data-yt="sV_AaeGqfKc" aria-label="Play video: Steam Roof Cleaning, the process"><img src="/Blocked-Gutters-Demo/assets/home/v-steam2.webp" alt="" loading="lazy"><span class="vid-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="vid-cap">Steam Roof Cleaning, the Process<small>56 seconds</small></span></button>
-      <button type="button" class="vid" data-yt="fw5OW-4Pqkw" aria-label="Play video: Gutter Cleaning"><img src="/Blocked-Gutters-Demo/assets/home/v-gutter.webp" alt="" loading="lazy"><span class="vid-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="vid-cap">Gutter Cleaning<small>40 seconds</small></span></button>
-      <button type="button" class="vid" data-yt="ufA-8npjtlo" aria-label="Play video: Customer Testimony"><img src="/Blocked-Gutters-Demo/assets/home/v-testimony.webp" alt="" loading="lazy"><span class="vid-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="vid-cap">Customer Testimony<small>Fascias, soffits and gutters in Epsom, 28 seconds</small></span></button>
+    <div class="clip-grid">
+      <figure class="clip"><video src="media/c-overflow1.mp4" poster="/Blocked-Gutters-Demo/assets/home/c-overflow1-poster.webp" muted loop playsinline preload="none" aria-label="Rain water pouring over the top of a black downpipe on a rendered house"></video><figcaption>Overflowing in Heavy Rain<small>The downpipe is blocked, so the water comes over the top</small></figcaption></figure>
+      <figure class="clip"><video src="media/c-overflow2.mp4" poster="/Blocked-Gutters-Demo/assets/home/c-overflow2-poster.webp" muted loop playsinline preload="none" aria-label="Water running over a gutter and down a brick wall beside the downpipe"></video><figcaption>Water Down the Brickwork<small>A full gutter spills at the joint and soaks the wall</small></figcaption></figure>
+      <figure class="clip"><video src="media/c-downpipe.mp4" poster="/Blocked-Gutters-Demo/assets/home/c-downpipe-poster.webp" muted loop playsinline preload="none" aria-label="A white downpipe taken apart and a long plug of roots and mud pulled out of it"></video><figcaption>What Was Inside the Downpipe<small>Taken apart, emptied and put back</small></figcaption></figure>
+      <figure class="clip"><video src="media/c-roof.mp4" poster="/Blocked-Gutters-Demo/assets/home/c-roof-poster.webp" muted loop playsinline preload="none" aria-label="A tiled roof being treated from the ground with a long pole, then the Blocked Gutters van"></video><figcaption>Roof Treated From the Ground<small>Moss removal and biocide treatment</small></figcaption></figure>
     </div>
+    <div class="see-all"><a class="btn btn-brand" href="#instant-quote">Get a Free Quote</a></div>
   </div>
 </section>
 
@@ -1246,7 +1334,7 @@ a.cm-chip:hover{border-color:var(--card-line-hi);transform:translateY(-2px)}
     var GROUPS = [
       ".pad > .wrap.center",
       ".svc-grid > .svc-photo", ".see-all",
-      ".ba-cases > .case", ".vid-grid > .vid",
+      ".ba-cases > .case", ".clip-grid > .clip",
       ".gal-grid > .gal-item",
       ".why-photo", ".why-list > li",
       ".rev-score", ".rev-view", ".rev-ctrls",
@@ -1280,6 +1368,20 @@ a.cm-chip:hover{border-color:var(--card-line-hi);transform:translateY(-2px)}
     document.querySelectorAll(".rv-pre").forEach(function(el){ el.classList.remove("rv-pre"); });
   })();
 
+  (function(){
+    var vids = document.querySelectorAll(".clip video");
+    if (!vids.length) return;
+    vids.forEach(function(v){ v.muted = true; });
+    if (!("IntersectionObserver" in window)){ vids.forEach(function(v){ v.setAttribute("controls", ""); }); return; }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ var p = en.target.play(); if (p && p.catch) p.catch(function(){ en.target.setAttribute("controls", ""); }); }
+        else en.target.pause();
+      });
+    }, {threshold:0.25});
+    vids.forEach(function(v){ io.observe(v); });
+  })();
+
   document.querySelectorAll(".vid[data-yt]").forEach(function(b){
     b.addEventListener("click", function(){
       if (b.classList.contains("playing")) return;
@@ -1306,6 +1408,9 @@ a.cm-chip:hover{border-color:var(--card-line-hi);transform:translateY(-2px)}
 
   (function(){
     var clips = Array.prototype.slice.call(document.querySelectorAll("#heroMedia .hero-clip"));
+
+    var narrow = window.matchMedia("(max-width: 900px), (orientation: portrait)").matches;
+    clips.forEach(function(v){ var u = narrow ? v.getAttribute("data-m") : v.getAttribute("data-d"); if (u && !v.getAttribute("src")) v.src = u; });
     var slides = Array.prototype.slice.call(document.querySelectorAll("#heroMedia .hero-slide"));
     if (!clips.length){
       if (slides.length > 1){

@@ -99,7 +99,7 @@
 <section class="sec s-light" style="background:var(--paper)">
   <div class="wrap two-col">
     <div class="prose">
-      <div data-prov="d-new m-new ph-m156 ph-m159 gen"><h2>Deep Flow Gutters and UPVC Boards</h2><blockquote class="svc-quote"><p>"We are skilled installers of UPVC deep flow gutter systems, including all UPVC fascia and soffit boards, with a skill team of over 15 years installing all UPVC products."</p><footer>Kieran, in our own words</footer></blockquote><p>Deep flow gutters carry more water than a standard half round, which helps on bigger roofs. The photos on this page show new black gutters and fascias over white soffits, on a brick house and on a rendered one with the scaffold tower still up.</p></div>
+      <div data-prov="d-new m-new ph-m156 ph-m159 gen"><h2>Deep Flow Gutters and UPVC Boards</h2><blockquote class="svc-quote"><p>"We are skilled installers of UPVC deep flow gutter systems, including all UPVC fascia and soffit boards, with a skill team of over 15 years installing all UPVC products."</p><footer>Kieran, in our own words</footer></blockquote><p>Deep flow gutters carry more water than a standard half round, which helps on bigger roofs. The photos on this page show new black gutters and fascias over white soffits, on a brick house and on a rendered one with the scaffold tower still up.</p><figure class="svc-video" data-media-id="m204" data-media-role="video"><video src="/Blocked-Gutters-Demo/media/c-fascia.mp4" poster="/Blocked-Gutters-Demo/assets/home/c-fascia-poster.webp" muted playsinline loop preload="none" controls aria-label="Rotten timber behind the old gutter, then the new white fascia and gutter"></video><figcaption>Rotten timber behind the old gutter, then the new white fascia and gutter</figcaption></figure></div>
       <div data-prov="ph-m66 ph-m67 r-tade q-gutter-dont gen"><h2>Old Boards Out, New Ones In</h2><p>Timber fascias rot once a gutter has been overflowing onto them for a few winters. On a replacement the old gutter and boards come off, new UPVC boards go up, and the new gutter is hung on them.</p><blockquote class="svc-review" data-proof="review"><p data-verbatim>"Block Gutters have done a fantastic job from the initial quote right through to completion. We had a blocked gutter and a few fascias that needed replacing. They cleared and repaired the gutters and replaced the fascias to a high standard. Very well priced and extremely professional service from start to finish. Would highly recommend."</p><footer>Tade, <a href="https://maps.google.com/?cid=3140245860490022289" target="_blank" rel="noopener">Google review</a></footer></blockquote></div>
 
       <h2>More Photos From Our New Gutters Jobs</h2><div class="gallery-grid"><figure data-media-id="m67" data-media-role="gallery"><img src="/Blocked-Gutters-Demo/assets/new-gutters-fascias-soffits-black-upvc-fitted-1.webp" alt="New black UPVC guttering fitted under a white soffit" loading="lazy" width="750" height="562"><figcaption>New black UPVC guttering fitted under a white soffit</figcaption></figure><figure data-media-id="m66" data-media-role="gallery"><img src="/Blocked-Gutters-Demo/assets/new-gutters-fascias-soffits-boards-replacement-ladder-before-1.webp" alt="Old gutter and fascia boards before replacement, with a ladder at the corner" loading="lazy" width="750" height="562"><figcaption>Old gutter and fascia boards before replacement, with a ladder at the corner</figcaption></figure><figure data-media-id="m159" data-media-role="gallery"><img src="/Blocked-Gutters-Demo/assets/new-gutters-fascias-soffits-rendered-house-black-1.webp" alt="Rendered house with new black fascias and white soffits, scaffold tower still up" loading="lazy" width="1080" height="560"><figcaption>Rendered house with new black fascias and white soffits, scaffold tower still up</figcaption></figure></div>
@@ -208,6 +208,24 @@ document.querySelectorAll(".ba-pair").forEach(function(ba){
   ba.addEventListener("pointerdown",function(e){drag=true;ba.setPointerCapture(e.pointerId);set(e.clientX)});
   ba.addEventListener("pointermove",function(e){if(drag)set(e.clientX)});
   ["pointerup","pointercancel"].forEach(function(t){ba.addEventListener(t,function(){drag=false})});
+});
+document.querySelectorAll("[data-tr]").forEach(function(tr){
+  var track=tr.querySelector(".tr-track"),ctrls=tr.querySelector(".tr-ctrls"),hold=false;
+  var step=function(){var c=track.querySelector(".tr-card");return c?c.getBoundingClientRect().width+18:track.clientWidth};
+  var end=function(){return track.scrollLeft+track.clientWidth>=track.scrollWidth-4};
+  var move=function(d){if(d>0&&end())track.scrollTo({left:0,behavior:"smooth"});else if(d<0&&track.scrollLeft<4)track.scrollTo({left:track.scrollWidth,behavior:"smooth"});else track.scrollBy({left:d*step(),behavior:"smooth"})};
+  tr.querySelector("[data-tr-prev]").addEventListener("click",function(){move(-1)});
+  tr.querySelector("[data-tr-next]").addEventListener("click",function(){move(1)});
+  var fit=function(){ctrls.hidden=track.scrollWidth<=track.clientWidth+4;
+    track.querySelectorAll(".tr-card").forEach(function(card){var p=card.querySelector("p"),b=card.querySelector(".tr-more");
+      if(card.classList.contains("open"))return;
+      var over=p.scrollHeight>p.clientHeight+2;
+      if(over&&!b){b=document.createElement("button");b.type="button";b.className="tr-more";b.textContent="Read more";b.addEventListener("click",function(){var o=card.classList.toggle("open");b.textContent=o?"Show less":"Read more"});p.insertAdjacentElement("afterend",b)}
+      else if(!over&&b)b.remove()})};
+  fit();window.addEventListener("resize",fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+  ["pointerenter","focusin","touchstart"].forEach(function(t){tr.addEventListener(t,function(){hold=true},{passive:true})});
+  ["pointerleave","focusout"].forEach(function(t){tr.addEventListener(t,function(){hold=false})});
+  setInterval(function(){if(hold||document.hidden||ctrls.hidden)return;var r=tr.getBoundingClientRect();if(r.bottom<0||r.top>window.innerHeight)return;move(1)},6000);
 });
 })();
 </script>
