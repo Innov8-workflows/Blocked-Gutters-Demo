@@ -721,23 +721,29 @@ blockquote footer{background:none;padding:0}
 .hub-towns{background:var(--paper)}
 .hub-towns .h-sec{color:var(--ink)}
 .hub-towns .eyebrow{color:var(--muted)}
-.town-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
-.town-card{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 16px;display:flex;flex-direction:column;gap:6px}
-.town-card--page{background:var(--ink);border-color:var(--ink)}
-.town-card h3{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:1.05rem;color:var(--ink);margin:0}
-.town-card--page h3,.town-card--page h3 a{color:#fff}
-.town-card h3 a{display:inline-flex;align-items:center;gap:6px}
-.town-card h3 svg{width:16px;height:16px;color:var(--brand)}
-.town-miles{font-family:var(--display);font-weight:700;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--brand-dp)}
-.town-card--page .town-miles{color:var(--brand-lt)}
-.town-villages,.town-job{color:var(--muted);font-size:.88rem;margin:2px 0 0}
-.town-job strong{color:var(--ink)}
-.town-card--page .town-villages,.town-card--page .town-job,.town-card--page .town-job strong{color:var(--on-ink-2)}
-.hub-county{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:1rem;color:var(--ink);margin:30px 0 4px}
+.town-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.town-card{display:flex;align-items:center;gap:12px;min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:14px 14px;color:var(--ink);text-decoration:none;transition:border-color .15s,box-shadow .15s,transform .15s}
+a.town-card:hover,a.town-card:focus-visible{border-color:var(--brand);box-shadow:0 14px 30px -22px rgba(var(--ink-rgb),.55);transform:translateY(-2px)}
+.town-pin{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:rgba(var(--brand-rgb),.12);color:var(--brand-dp)}
+.town-pin svg{width:18px;height:18px}
+.town-txt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.town-name{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:.98rem;line-height:1.15;color:var(--ink);overflow-wrap:anywhere}
+.town-miles{font-size:.8rem;color:var(--muted);line-height:1.3}
+.town-go{flex:none;color:var(--muted);display:grid;place-items:center;transition:color .15s,transform .15s}
+.town-go svg{width:16px;height:16px}
+a.town-card:hover .town-go{color:var(--brand-dp);transform:translateX(3px)}
+.town-card--base{background:var(--ink);border-color:var(--ink)}
+.town-card--base .town-name{color:#fff}
+.town-card--base .town-miles{color:var(--on-ink-2,rgba(255,255,255,.8))}
+.town-card--base .town-pin{background:var(--brand);color:var(--ink)}
+.town-card--base .town-go{color:#fff}
+.hub-county{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:.82rem;letter-spacing:.16em;color:var(--muted);margin:38px 0 0;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .hub-not-listed{margin-top:26px;color:var(--muted);max-width:62ch}
-@media(max-width:1060px){.town-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:1100px){.town-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:820px){.town-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:860px){.area-svc-grid{grid-template-columns:1fr}}
-@media(max-width:560px){.town-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.town-grid{grid-template-columns:1fr;gap:10px}}
+@media(prefers-reduced-motion:reduce){.town-card,.town-go{transition:none}a.town-card:hover{transform:none}}
 .town-reviews{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:22px;align-items:start}
 .town-review{margin:0}
 .town-review p{margin:0;color:var(--ink);font-style:italic;line-height:1.6}
@@ -754,7 +760,6 @@ blockquote footer{background:none;padding:0}
 .town-how p{color:var(--on-ink-muted);margin:0}
 .town-how .area-hub-link{margin-top:14px}
 .town-how .area-hub-link a{color:#fff;border-bottom-color:var(--brand)}
-.town-card h3 a{color:var(--ink)}
 .hub-not-listed a{font-family:var(--display);font-weight:700;color:var(--ink);border-bottom:1.5px solid var(--ink)}
 @media(max-width:860px){.town-reviews,.town-around{grid-template-columns:1fr}}
 @media(max-width:460px){.town-facts{grid-template-columns:1fr}}
