@@ -166,6 +166,10 @@ if(document.querySelector("#quoteForm")){
     var lines = ["Hi Kieran, I found you on your website and would like a quote.", "", "Name: " + v("name"), "Phone: " + v("phone")];
     if (v("service")) lines.push("Service: " + v("service"));
     if (v("detail")) lines.push("Details: " + v("detail"));
+    if (e.submitter && e.submitter.value === "email"){
+      window.location.href = "mailto:info@blockedgutters.co.uk?subject=" + encodeURIComponent("Quote request from " + v("name")) + "&body=" + encodeURIComponent(lines.join("\n"));
+      return;
+    }
     var url = "https://wa.me/" + WA + "?text=" + encodeURIComponent(lines.join("\n"));
     var win = window.open(url, "_blank");
     if (!win) window.location.href = url;

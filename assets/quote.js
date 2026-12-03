@@ -53,7 +53,7 @@ function renderBooking(){
     +field("qfEmail","Email",'name="email" type="email" autocomplete="email"')
     +'<div class="qf-field"><label for="qfDate">Preferred date <span class="qf-hint">(Monday to Friday)</span></label><select id="qfDate" name="date" required><option value="">Choose a weekday</option>'+weekdays()+'</select><p class="qf-hint">We\'ll try to fit your preferred date, but you\'ll be given our earliest availability for your postcode.</p></div>'
     +'<p class="qf-err" id="qfErr" hidden>Please fill in every field, with a valid postcode, phone number and email.</p>'
-    +'<div class="qf-nav"><button type="button" class="qf-ghost" id="qfBack">Back</button><button type="submit" class="btn btn-brand" data-track="whatsapp">Get my fixed quote</button></div><p class="qf-hint">Free downpipe filters are subject to safe ladder access. This opens WhatsApp with your request written out. Nothing is sent until you press send, and your details only go to Blocked Gutters.</p></form>';
+    +'<div class="qf-nav"><button type="button" class="qf-ghost" id="qfBack">Back</button><span class="qf-send"><button type="submit" class="btn btn-brand" value="whatsapp" data-track="whatsapp">Send by WhatsApp</button><button type="submit" class="btn qf-mail" value="email" data-track="email">Send by email</button></span></div><p class="qf-hint">Free downpipe filters are subject to safe ladder access. Your request opens in WhatsApp or your email app, written out. Nothing is sent until you press send there, and your details only go to Blocked Gutters.</p></form>';
   document.getElementById("qfBack").onclick=function(){go(3)};
   var form=document.getElementById("qfForm"), pc=document.getElementById("qfPc"), note=document.getElementById("qfPcNote");
   pc.onblur=function(){ if(!pc.value.trim()) return; pc.value=postcode(pc.value); var pre=(pc.value.match(/^[A-Z]+/)||[""])[0], off=pre&&pre!==a.id; note.hidden=!off; if(off) note.textContent="This postcode doesn't start with "+a.id+" ("+a.town+"). Please double check it, and we'll confirm we cover your area." };
@@ -62,17 +62,18 @@ function renderBooking(){
     var ok=true; each("#qfForm input, #qfForm select",function(i){var good=i.value.trim()&&i.checkValidity(); i.classList.toggle("bad",!good); if(!good) ok=false});
     document.getElementById("qfErr").hidden=ok; if(!ok) return;
     var v=function(id){return document.getElementById(id).value.trim()};
-    send({name:v("qfName"),address:[v("qfLine1"),v("qfTown"),postcode(v("qfPc"))].join(", "),phone:v("qfPhone"),email:v("qfEmail"),date:v("qfDate")});
+    send({name:v("qfName"),address:[v("qfLine1"),v("qfTown"),postcode(v("qfPc"))].join(", "),phone:v("qfPhone"),email:v("qfEmail"),date:v("qfDate")}, e.submitter&&e.submitter.value==="email"?"email":"whatsapp");
   };
 }
 
-function send(b){
+function send(b,channel){
   var p=prop(), a=area(), extras=addonNames().join(", ")||"None";
   var msg="Hi "+D.owner+", I'd like a fixed quote for a gutter clearance, from the instant quote on your website.\n\nProperty: "+p.name+"\nExtra gutters: "+extras+"\nArea: "+a.id+", "+a.town+"\n\nName: "+b.name+"\nAddress: "+b.address+"\nPhone: "+b.phone+"\nEmail: "+b.email+"\nPreferred date: "+b.date;
-  var url="https://wa.me/"+D.wa+"?text="+encodeURIComponent(msg);
-  window.open(url,"_blank","noopener");
+  var mail=channel==="email", app=mail?"Your email app":"WhatsApp";
+  var url=mail?"mailto:"+D.email+"?subject="+encodeURIComponent("Quote request: "+p.name+", "+a.id)+"&body="+encodeURIComponent(msg):"https://wa.me/"+D.wa+"?text="+encodeURIComponent(msg);
+  if(mail) window.location.href=url; else window.open(url,"_blank","noopener");
   var first=esc(b.name.split(" ")[0]||"");
-  host.innerHTML='<div class="qf-price"><h3>Nearly done, '+first+'</h3><p class="qf-sub">WhatsApp has opened with your request written out. Press send there and we\'ll come back to you with your fixed quote and a date.</p><p class="qf-sub">WhatsApp didn\'t open? <a href="'+url+'" target="_blank" rel="noopener" data-track="whatsapp">Open it here</a>, call <a href="tel:'+D.tel+'" data-track="call">'+D.phone+'</a> or email <a href="mailto:'+D.email+'">'+D.email+'</a>.</p><div class="qf-nav qf-nav--stack"><button type="button" class="qf-ghost" id="qfChange">Start again</button></div></div>';
+  host.innerHTML='<div class="qf-price"><h3>Nearly done, '+first+'</h3><p class="qf-sub">'+app+' has opened with your request written out. Press send there and we\'ll come back to you with your fixed quote and a date.</p><p class="qf-sub">It didn\'t open? <a href="'+url+'"'+(mail?'':' target="_blank" rel="noopener"')+' data-track="'+(mail?"email":"whatsapp")+'">Open it here</a>, call <a href="tel:'+D.tel+'" data-track="call">'+D.phone+'</a> or email <a href="mailto:'+D.email+'">'+D.email+'</a>.</p><div class="qf-nav qf-nav--stack"><button type="button" class="qf-ghost" id="qfChange">Start again</button></div></div>';
   document.getElementById("qfChange").onclick=function(){state={property:null,addons:[],area:null,done:false};go(1)};
 }
 function each(sel,fn){Array.prototype.forEach.call(document.querySelectorAll(sel),fn)}

@@ -215,6 +215,11 @@ header.nav{position:sticky;top:0;z-index:60;background:var(--ink);border-bottom:
 .hero-logo{display:block;margin:0 auto;width:min(var(--hero-logo-w,620px),86vw);aspect-ratio:var(--hero-logo-ratio,3/1);background:center/contain no-repeat;filter:drop-shadow(0 6px 22px rgba(0,0,0,.55))}
 .hero-tag{display:block;font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#fff;font-size:clamp(1.15rem,2.6vw,1.6rem);margin-top:22px;line-height:1.2}
 .hero-tag em{font-style:normal;color:var(--brand-lt)}
+.hero-ticks{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin:20px auto 0;padding:0;color:#fff;font-family:var(--display);font-weight:700;font-size:clamp(1rem,2vw,1.14rem);line-height:1.25}
+.hero-ticks li{display:inline-flex;align-items:center;gap:9px;text-align:left}
+.hero-ticks svg{flex:0 0 auto;width:22px;height:22px;padding:4px;border-radius:50%;background:var(--brand);color:var(--on-brand)}
+@media(max-width:640px){.hero-ticks{flex-direction:column;align-items:flex-start;width:max-content;max-width:100%;gap:9px}}
+.form .btn-mail{width:100%;justify-content:center;margin-top:10px}
 .hero p.sub{color:var(--on-ink-2);font-size:clamp(1.02rem,2.2vw,1.18rem);margin:14px auto 32px;max-width:54ch}
 .hero-actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
 
@@ -967,6 +972,9 @@ a.town-card:hover .town-go{color:var(--brand-dp);transform:translateX(3px)}
 .qf-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px}
 .qf-nav--stack{flex-direction:column;align-items:stretch}
 .qf-nav .btn{justify-content:center}
+.qf-send{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.qf-mail{background:none;border:2px solid rgba(255,255,255,.4);color:#fff}
+.qf-mail:hover{border-color:#fff}
 .qf-ghost{background:none;border:1px solid rgba(255,255,255,.25);color:#fff;font:inherit;font-family:var(--display);font-weight:700;padding:12px 18px;border-radius:999px;cursor:pointer}
 .qf-ghost:hover{border-color:#fff}
 .qf-price{text-align:center}
@@ -984,7 +992,7 @@ a.town-card:hover .town-go{color:var(--brand-dp);transform:translateX(3px)}
 .qf-warn{color:#ffd08a;font-size:.86rem;margin:-6px 0 14px}
 .qf-err{color:#ff8a7a;font-weight:600;margin:0}
 .qf-foot{color:var(--on-ink-2);font-size:.92rem;margin:18px 0 0}
-@media(max-width:560px){.qf-opts{gap:9px}.qf-opt{padding:12px}.qf-name{font-size:.95rem}.qf-desc{font-size:.8rem}.qf-areas{grid-template-columns:1fr}.qf-hello{align-items:flex-start}.qf-nav .btn{flex:1}}
+@media(max-width:560px){.qf-opts{gap:9px}.qf-opt{padding:12px}.qf-name{font-size:.95rem}.qf-desc{font-size:.8rem}.qf-areas{grid-template-columns:1fr}.qf-hello{align-items:flex-start}.qf-nav .btn{flex:1}.qf-nav:has(.qf-send){flex-direction:column-reverse;align-items:stretch}.qf-send{flex-direction:column}}
 .rev-page .h-sec{color:var(--ink)}
 .rev-page .rev-score{justify-content:center}
 @media(max-width:600px){.rev-page .rev-score{display:flex;justify-content:center}}

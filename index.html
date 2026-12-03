@@ -233,6 +233,11 @@ header.nav{position:sticky;top:0;z-index:60;background:var(--ink);border-bottom:
 .hero-logo{display:block;margin:0 auto;width:min(var(--hero-logo-w,620px),86vw);aspect-ratio:var(--hero-logo-ratio,3/1);background:center/contain no-repeat;filter:drop-shadow(0 6px 22px rgba(0,0,0,.55))}
 .hero-tag{display:block;font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#fff;font-size:clamp(1.15rem,2.6vw,1.6rem);margin-top:22px;line-height:1.2}
 .hero-tag em{font-style:normal;color:var(--brand-lt)}
+.hero-ticks{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin:20px auto 0;padding:0;color:#fff;font-family:var(--display);font-weight:700;font-size:clamp(1rem,2vw,1.14rem);line-height:1.25}
+.hero-ticks li{display:inline-flex;align-items:center;gap:9px;text-align:left}
+.hero-ticks svg{flex:0 0 auto;width:22px;height:22px;padding:4px;border-radius:50%;background:var(--brand);color:var(--on-brand)}
+@media(max-width:640px){.hero-ticks{flex-direction:column;align-items:flex-start;width:max-content;max-width:100%;gap:9px}}
+.form .btn-mail{width:100%;justify-content:center;margin-top:10px}
 .hero p.sub{color:var(--on-ink-2);font-size:clamp(1.02rem,2.2vw,1.18rem);margin:14px auto 32px;max-width:54ch}
 .hero-actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
 
@@ -617,6 +622,9 @@ footer h4{font-family:var(--display);font-weight:700;color:var(--brand-lt);font-
 .qf-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px}
 .qf-nav--stack{flex-direction:column;align-items:stretch}
 .qf-nav .btn{justify-content:center}
+.qf-send{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.qf-mail{background:none;border:2px solid rgba(255,255,255,.4);color:#fff}
+.qf-mail:hover{border-color:#fff}
 .qf-ghost{background:none;border:1px solid rgba(255,255,255,.25);color:#fff;font:inherit;font-family:var(--display);font-weight:700;padding:12px 18px;border-radius:999px;cursor:pointer}
 .qf-ghost:hover{border-color:#fff}
 .qf-price{text-align:center}
@@ -634,7 +642,7 @@ footer h4{font-family:var(--display);font-weight:700;color:var(--brand-lt);font-
 .qf-warn{color:#ffd08a;font-size:.86rem;margin:-6px 0 14px}
 .qf-err{color:#ff8a7a;font-weight:600;margin:0}
 .qf-foot{color:var(--on-ink-2);font-size:.92rem;margin:18px 0 0}
-@media(max-width:560px){.qf-opts{gap:9px}.qf-opt{padding:12px}.qf-name{font-size:.95rem}.qf-desc{font-size:.8rem}.qf-areas{grid-template-columns:1fr}.qf-hello{align-items:flex-start}.qf-nav .btn{flex:1}}</style>
+@media(max-width:560px){.qf-opts{gap:9px}.qf-opt{padding:12px}.qf-name{font-size:.95rem}.qf-desc{font-size:.8rem}.qf-areas{grid-template-columns:1fr}.qf-hello{align-items:flex-start}.qf-nav .btn{flex:1}.qf-nav:has(.qf-send){flex-direction:column-reverse;align-items:stretch}.qf-send{flex-direction:column}}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://innov8-workflows.github.io/Blocked-Gutters-Demo/#website","url":"https://innov8-workflows.github.io/Blocked-Gutters-Demo/","name":"Blocked Gutters Ltd","publisher":{"@id":"https://innov8-workflows.github.io/Blocked-Gutters-Demo/#business"}},{"@type":"HomeAndConstructionBusiness","@id":"https://innov8-workflows.github.io/Blocked-Gutters-Demo/#business","name":"Blocked Gutters Ltd","legalName":"Blocked Gutters Ltd","url":"https://innov8-workflows.github.io/Blocked-Gutters-Demo/","telephone":"+441372602318","email":"info@blockedgutters.co.uk","image":"https://innov8-workflows.github.io/Blocked-Gutters-Demo/assets/logo.webp","logo":"https://innov8-workflows.github.io/Blocked-Gutters-Demo/assets/logo.webp","founder":{"@type":"Person","name":"Kieran Manser"},"numberOfEmployees":{"@type":"QuantitativeValue","value":4},"address":{"@type":"PostalAddress","streetAddress":"Parkview Way","addressLocality":"Epsom","addressRegion":"Surrey","postalCode":"KT19 8FA","addressCountry":"GB"},"geo":{"@type":"GeoCoordinates","latitude":51.3326,"longitude":-0.2678},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"08:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"09:00","closes":"17:00"}],"areaServed":[{"@type":"City","name":"Epsom"},{"@type":"City","name":"Kingston upon Thames"},{"@type":"City","name":"New Malden"},{"@type":"City","name":"Worcester Park"},{"@type":"City","name":"Surbiton"},{"@type":"City","name":"Tolworth"},{"@type":"City","name":"Thames Ditton"},{"@type":"City","name":"East Molesey"},{"@type":"City","name":"West Molesey"},{"@type":"City","name":"Chessington"},{"@type":"City","name":"Esher"},{"@type":"City","name":"Claygate"},{"@type":"City","name":"Hinchley Wood"},{"@type":"City","name":"Cobham"},{"@type":"City","name":"Walton-on-Thames"},{"@type":"City","name":"Hersham"},{"@type":"City","name":"Weybridge"},{"@type":"City","name":"St George's Hill"},{"@type":"City","name":"Byfleet"},{"@type":"City","name":"Chertsey"},{"@type":"City","name":"Tadworth"},{"@type":"City","name":"Kingswood"},{"@type":"City","name":"Burgh Heath"},{"@type":"City","name":"Ashtead"},{"@type":"City","name":"Leatherhead"},{"@type":"City","name":"Fetcham"},{"@type":"City","name":"Oxshott"},{"@type":"City","name":"Bookham"},{"@type":"City","name":"Effingham"},{"@type":"City","name":"East Horsley"},{"@type":"City","name":"West Horsley"},{"@type":"City","name":"Sutton"},{"@type":"City","name":"Cheam"},{"@type":"City","name":"Belmont"},{"@type":"City","name":"Morden"},{"@type":"City","name":"Carshalton"},{"@type":"City","name":"Wallington"},{"@type":"City","name":"Banstead"},{"@type":"City","name":"Wimbledon"},{"@type":"City","name":"Colliers Wood"},{"@type":"City","name":"Merton"},{"@type":"City","name":"Raynes Park"},{"@type":"City","name":"Croydon"},{"@type":"City","name":"Caterham"},{"@type":"City","name":"Coulsdon"},{"@type":"City","name":"Redhill"},{"@type":"City","name":"Reigate"},{"@type":"City","name":"Betchworth"},{"@type":"City","name":"Dorking"},{"@type":"City","name":"Horley"},{"@type":"City","name":"Godstone"},{"@type":"City","name":"Crawley"},{"@type":"City","name":"Horsham"},{"@type":"City","name":"East Grinstead"},{"@type":"City","name":"Guildford"},{"@type":"City","name":"Godalming"},{"@type":"City","name":"Woking"},{"@type":"City","name":"Send"},{"@type":"City","name":"Twickenham"},{"@type":"City","name":"Richmond"},{"@type":"City","name":"Kew"},{"@type":"City","name":"Teddington"},{"@type":"City","name":"Hampton"},{"@type":"City","name":"Sunbury-on-Thames"},{"@type":"City","name":"Shepperton"}],"sameAs":["https://maps.google.com/?cid=3140245860490022289","https://www.checkatrade.com/trades/blockedgutters","https://www.checkatrade.com/trades/blockedguttersroofandguttercleaning","https://www.facebook.com/infoblockedgutters/","https://www.instagram.com/blocked_gutters/","https://www.youtube.com/@blockedguttersltd3160"],"contactPoint":[{"@type":"ContactPoint","contactType":"customer service","telephone":"+441372602318","email":"info@blockedgutters.co.uk","areaServed":"GB","availableLanguage":"English"}]},{"@type":"WebPage","@id":"https://innov8-workflows.github.io/Blocked-Gutters-Demo/#page","url":"https://innov8-workflows.github.io/Blocked-Gutters-Demo/","name":"Blocked Gutters Ltd | Gutter Cleaning in Epsom and Surrey","description":"Gutter clearing, downpipes, new UPVC gutters, fascias and soffits and roof moss removal across Epsom, Surrey and Sussex. Free no obligation quotes.","isPartOf":{"@id":"https://innov8-workflows.github.io/Blocked-Gutters-Demo/#website"},"about":{"@id":"https://innov8-workflows.github.io/Blocked-Gutters-Demo/#business"}}]}</script>
 </head>
 <body>
@@ -661,9 +669,9 @@ footer h4{font-family:var(--display);font-weight:700;color:var(--brand-lt);font-
       <a href="contact-us/">Contact</a>
     </nav>
     <div class="nav-cta">
-      <a class="call-pill" href="tel:01372602318" data-track="call">
+      <a class="call-pill" href="tel:07931902710" data-track="call">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        <span><small>Call us today</small><span class="num">01372 602318</span></span>
+        <span><small>Call us today</small><span class="num">07931 902710</span></span>
       </a>
       <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
@@ -681,7 +689,7 @@ footer h4{font-family:var(--display);font-weight:700;color:var(--brand-lt);font-
   <a href="gutter-cleaning-locations/">Areas We Cover</a>
   <a href="faqs/">FAQs</a>
   <a href="contact-us/">Contact</a>
-  <a class="btn btn-brand" href="tel:01372602318" data-track="call">Call 01372 602318</a>
+  <a class="btn btn-brand" href="tel:07931902710" data-track="call">Call 07931 902710</a>
 </div>
 
 <section class="hero" id="top">
@@ -692,16 +700,21 @@ footer h4{font-family:var(--display);font-weight:700;color:var(--brand-lt);font-
   <div class="hero-content">
     <div class="wrap">
 
-      <h1 class="hero-title"><span class="hero-logo" style="background-image:var(--a-logo-webp);--hero-logo-ratio:1076/344" role="img" aria-label="Blocked Gutters Ltd"></span><span class="hero-tag">Gutter Cleaning in <em>Epsom</em>, <em>Surrey</em> and Sussex</span></h1>
-      <p class="sub">Gutter clearing, roof moss removal and new UPVC gutters, fascias and soffits, with 744 customer reviews across Google and Checkatrade.</p>
+      <h1 class="hero-title"><span class="hero-logo" style="background-image:var(--a-logo-webp);--hero-logo-ratio:1076/344" role="img" aria-label="Blocked Gutters Ltd"></span><span class="hero-tag">Gutter Cleaning in <em>Surrey</em> and <em>Sussex</em></span></h1>
+      <ul class="hero-ticks">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Gutter cleaning</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Roof steam cleaning</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>New fascias, soffits and gutters</li>
+      </ul>
+      <p class="sub">Backed by nearly a thousand customer reviews.</p>
       <div class="hero-actions">
         <a class="btn btn-brand" href="#instant-quote">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="m9 15 2 2 4-4"/></svg>
           Get a Free Quote
         </a>
-        <a class="btn btn-outline-light" href="tel:01372602318" data-track="call">
+        <a class="btn btn-outline-light" href="tel:07931902710" data-track="call">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          Call 01372 602318
+          Call 07931 902710
         </a>
       </div>
     </div>
@@ -720,7 +733,7 @@ footer h4{font-family:var(--display);font-weight:700;color:var(--brand-lt);font-
     </div>
     <div class="trust-item">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-      <div><div class="t-main">Epsom Based</div><div class="t-sub">Local and reliable</div></div>
+      <div><div class="t-main">Surrey and Sussex</div><div class="t-sub">Local and reliable</div></div>
     </div>
     <div class="trust-item">
         <svg class="icon" viewBox="0 0 24 24"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg>
@@ -738,6 +751,30 @@ footer h4{font-family:var(--display);font-weight:700;color:var(--brand-lt);font-
     <a href="https://maps.google.com/?cid=3140245860490022289" target="_blank" rel="noopener"><img loading="lazy" src="/Blocked-Gutters-Demo/assets/home/badge-google.svg" alt="" width="52" height="52">Google</a>
   </div>
 </section>
+
+<section class="qf pad" id="instant-quote">
+  <div class="wrap qf-wrap">
+    <div class="qf-head">
+      <span class="eyebrow on-dark">Instant Quote</span>
+      <h2 class="h-sec">Get Your Fixed Quote for a Gutter Clear</h2>
+      <p class="qf-lead">Answer three quick questions about your property, add your details, and we'll come back to you with a fixed quote. It takes under a minute.</p>
+      <div class="qf-hello">
+        <img src="/Blocked-Gutters-Demo/assets/kieran-manser-owner-1.webp" alt="Kieran, director of Blocked Gutters" width="1024" height="1024" loading="lazy">
+        <p>Hi, I'm <strong>Kieran</strong>, director of <strong>Blocked Gutters Ltd</strong>. Tell me about your property and I'll send you a fixed quote. Press play to hear how it works.</p>
+      </div>
+    </div>
+    <figure class="qf-video"><video src="/Blocked-Gutters-Demo/media/owner-intro.mp4" poster="/Blocked-Gutters-Demo/assets/home/owner-intro-poster.webp" controls playsinline preload="none" aria-label="Kieran from Blocked Gutters explains the instant quote, 39 seconds, with sound"></video></figure>
+    <div class="qf-card">
+      <div class="qf-progress" aria-hidden="true"><span id="qfP1"></span><span id="qfP2"></span><span id="qfP3"></span><span id="qfP4"></span></div>
+      <p class="qf-count" id="qfCount">Step 1 of 4</p>
+      <div id="qfHost" data-wa="447931902710" data-tel="01372602318" data-phone="01372 602318" data-email="info@blockedgutters.co.uk" data-owner="Kieran">
+        <noscript><p class="qf-sub">The instant quote needs JavaScript. Call 01372 602318 or use the form below and we'll send you a fixed quote.</p></noscript>
+      </div>
+    </div>
+    <p class="qf-foot">For roof cleaning, UPVC cleaning, new gutters, fascias and soffits, or anything over two storeys, call us on <a href="tel:01372602318" data-track="call">01372 602318</a> or use the contact form.</p>
+  </div>
+</section>
+<script src="/Blocked-Gutters-Demo/assets/quote.js" defer></script>
 
 <section class="services pad" id="services">
   <div class="wrap center">
@@ -805,30 +842,6 @@ footer h4{font-family:var(--display);font-weight:700;color:var(--brand-lt);font-
     <div class="see-all"><a class="btn btn-outline" href="services/">See All Services <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
   </div>
 </section>
-
-<section class="qf pad" id="instant-quote">
-  <div class="wrap qf-wrap">
-    <div class="qf-head">
-      <span class="eyebrow on-dark">Instant Quote</span>
-      <h2 class="h-sec">Get Your Fixed Quote for a Gutter Clear</h2>
-      <p class="qf-lead">Answer three quick questions about your property, add your details, and we'll come back to you with a fixed quote. It takes under a minute.</p>
-      <div class="qf-hello">
-        <img src="/Blocked-Gutters-Demo/assets/kieran-manser-owner-1.webp" alt="Kieran, director of Blocked Gutters" width="1024" height="1024" loading="lazy">
-        <p>Hi, I'm <strong>Kieran</strong>, director of <strong>Blocked Gutters Ltd</strong>. Tell me about your property and I'll send you a fixed quote. Press play to hear how it works.</p>
-      </div>
-    </div>
-    <figure class="qf-video"><video src="/Blocked-Gutters-Demo/media/owner-intro.mp4" poster="/Blocked-Gutters-Demo/assets/home/owner-intro-poster.webp" controls playsinline preload="none" aria-label="Kieran from Blocked Gutters explains the instant quote, 39 seconds, with sound"></video></figure>
-    <div class="qf-card">
-      <div class="qf-progress" aria-hidden="true"><span id="qfP1"></span><span id="qfP2"></span><span id="qfP3"></span><span id="qfP4"></span></div>
-      <p class="qf-count" id="qfCount">Step 1 of 4</p>
-      <div id="qfHost" data-wa="447931902710" data-tel="01372602318" data-phone="01372 602318" data-email="info@blockedgutters.co.uk" data-owner="Kieran">
-        <noscript><p class="qf-sub">The instant quote needs JavaScript. Call 01372 602318 or use the form below and we'll send you a fixed quote.</p></noscript>
-      </div>
-    </div>
-    <p class="qf-foot">For roof cleaning, UPVC cleaning, new gutters, fascias and soffits, or anything over two storeys, call us on <a href="tel:01372602318" data-track="call">01372 602318</a> or use the contact form.</p>
-  </div>
-</section>
-<script src="/Blocked-Gutters-Demo/assets/quote.js" defer></script>
 
 <section class="ba pad" id="ba">
   <div class="wrap center">
@@ -1192,7 +1205,7 @@ a.cm-chip:hover{border-color:var(--card-line-hi);transform:translateY(-2px)}
     </div>
     <form class="form" id="quoteForm" novalidate>
       <h3>Send us a message</h3>
-      <p class="fsub">Fill this in and it'll open WhatsApp with your details ready to send.</p>
+      <p class="fsub">Fill this in and send it by WhatsApp or by email, whichever you prefer.</p>
       <div class="f2">
         <div class="field"><label for="cf-name">Your name</label><input id="cf-name" name="name" type="text" autocomplete="name" placeholder="e.g. Jane Smith"></div>
         <div class="field"><label for="cf-phone">Phone number</label><input id="cf-phone" name="phone" type="tel" autocomplete="tel" placeholder="e.g. 07000 000000"></div>
@@ -1214,9 +1227,13 @@ a.cm-chip:hover{border-color:var(--card-line-hi);transform:translateY(-2px)}
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
         Send via WhatsApp
       </button>
+      <button class="btn btn-outline btn-mail" type="submit" name="channel" value="email">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        Send by Email
+      </button>
       <p class="form-note">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-        No spam. Nothing is sent until you press send in WhatsApp.
+        No spam. Nothing is sent until you press send in WhatsApp or your email app.
       </p>
     </form>
   </div>
@@ -1637,6 +1654,10 @@ a.cm-chip:hover{border-color:var(--card-line-hi);transform:translateY(-2px)}
     var lines = ["Hi Kieran, I found you on your website and would like a quote.", "", "Name: " + v("name"), "Phone: " + v("phone")];
     if (v("service")) lines.push("Service: " + v("service"));
     if (v("detail")) lines.push("Details: " + v("detail"));
+    if (e.submitter && e.submitter.value === "email"){
+      window.location.href = "mailto:info@blockedgutters.co.uk?subject=" + encodeURIComponent("Quote request from " + v("name")) + "&body=" + encodeURIComponent(lines.join("\n"));
+      return;
+    }
     var url = "https://wa.me/" + WA + "?text=" + encodeURIComponent(lines.join("\n"));
     var win = window.open(url, "_blank");
     if (!win) window.location.href = url;
