@@ -64,7 +64,7 @@ function renderDetails(){
     +field("qfPhone","Phone",'name="tel" type="tel" autocomplete="tel" inputmode="tel" pattern="[+]?[0-9 ]{10,15}"')
     +field("qfEmail","Email",'name="email" type="email" autocomplete="email"')
     +'<p class="qf-err" id="qfErr" hidden>Please fill in every field, with a valid postcode, phone number and email.</p>'
-    +'<div class="qf-nav">'+back(4)+'<span class="qf-send"><button type="submit" class="btn btn-brand" value="whatsapp" data-track="whatsapp">Send by WhatsApp</button><button type="submit" class="btn qf-mail" value="email" data-track="email">Send by email</button></span></div><p class="qf-hint">'+(s.id==="gutter"?"Free downpipe filters are subject to safe ladder access. ":"")+(KEYS.length?"WhatsApp opens with your request written out for you to send. Email goes straight to us.":"Your request opens in WhatsApp or your email app, written out. Nothing is sent until you press send there.")+' Your details only go to Blocked Gutters.</p></form>';
+    +'<div class="qf-nav">'+back(4)+'<span class="qf-send"><button type="submit" class="btn btn-brand" value="whatsapp" data-track="whatsapp">Send by WhatsApp</button><button type="submit" class="btn qf-mail" value="email" data-track="email">Send by email</button></span></div></form>';
   wireBack();
   var form=document.getElementById("qfForm"), pc=document.getElementById("qfPc"), note=document.getElementById("qfPcNote");
   pc.onblur=function(){ if(!pc.value.trim()) return; pc.value=postcode(pc.value); var pre=(pc.value.match(/^[A-Z]+/)||[""])[0], off=pre&&pre!==a.id; note.hidden=!off; if(off) note.textContent="This postcode doesn't start with "+a.id+" ("+a.town+"). Please double check it, and we'll confirm we cover your area." };
