@@ -229,6 +229,8 @@ header.nav{position:sticky;top:0;z-index:60;background:var(--ink);border-bottom:
 .ba-second{background:var(--paper-2)}
 .ba-second .ba-cases{margin-top:0}
 @media(max-width:700px){.contact-grid.contact-solo .ci-list{grid-template-columns:1fr}}
+.why-list--7{gap:15px}
+.why-list--7 h3{font-size:1.04rem}
 .hero-trustist{display:flex;justify-content:center;min-height:58px;margin:-14px auto 22px}
 .hero-trustist [ts-widget]{background:#fff;border-radius:14px;padding:4px 16px;box-shadow:0 10px 30px -14px rgba(0,0,0,.7);max-width:100%}
 .hero-trustist [ts-widget]:empty{display:none}
