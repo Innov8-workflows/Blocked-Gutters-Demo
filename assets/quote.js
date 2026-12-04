@@ -55,7 +55,7 @@ function postcode(raw){var pc=raw.toUpperCase().replace(/[^A-Z0-9]/g,"");return 
 function field(id,label,attrs){return '<div class="qf-field"><label for="'+id+'">'+label+'</label><input id="'+id+'" '+attrs+' required></div>'}
 function renderDetails(){
   var s=svc(), p=prop(), a=area();
-  host.innerHTML='<h3>Where shall we send your quote?</h3><p class="qf-sub">We\'ll come back to you with your fixed quote by phone or email. You only pay on completion of satisfactory works.</p><div class="qf-chips"><span>'+esc(s.name)+'</span><span>'+esc(p.name)+'</span>'+addonNames().map(function(n){return "<span>+ "+esc(n)+"</span>"}).join("")+'<span>'+a.id+", "+esc(a.town)+'</span>'+(s.id==="gutter"?'<span class="hl">Free downpipe filters when you book</span>':"")+'</div><form id="qfForm" autocomplete="on" novalidate>'
+  host.innerHTML='<h3>Where shall we send your quote?</h3><p class="qf-sub">'+(s.id==="gutter"?"We\'ll come back to you with your fixed quote by phone or email.":"We\'ll come back to you by phone or email, and arrange a visit if we need one to quote accurately.")+' You only pay on completion of satisfactory works.</p><div class="qf-chips"><span>'+esc(s.name)+'</span><span>'+esc(p.name)+'</span>'+addonNames().map(function(n){return "<span>+ "+esc(n)+"</span>"}).join("")+'<span>'+a.id+", "+esc(a.town)+'</span>'+(s.id==="gutter"?'<span class="hl">Free downpipe filters when you book</span>':"")+'</div><form id="qfForm" autocomplete="on" novalidate>'
     +field("qfName","Name",'name="name" autocomplete="name"')
     +'<fieldset class="qf-addr"><legend>Property address</legend>'
     +field("qfPc","Postcode",'name="postal-code" autocomplete="postal-code" autocapitalize="characters" placeholder="e.g. '+a.id+'1 2AB" pattern="[A-Za-z]{1,2}[0-9][A-Za-z0-9]? ?[0-9][A-Za-z]{2}"')+'<p class="qf-warn" id="qfPcNote" hidden></p>'
@@ -80,13 +80,14 @@ function renderDetails(){
 function send(b,channel,btn){
   var s=svc(), p=prop(), a=area(), extras=addonNames().join(", ")||"None";
   var lines=["Service: "+s.name,"Property: "+p.name,"Also on the property: "+extras,"Area: "+a.id+", "+a.town,"","Name: "+b.name,"Address: "+b.address,"Phone: "+b.phone,"Email: "+b.email];
-  var msg="Hi "+D.owner+", I'd like a fixed quote, from the quote form on your website.\n\n"+lines.join("\n");
+  var msg="Hi "+D.owner+", I'd like a quote, from the quote form on your website.\n\n"+lines.join("\n");
+  var next=s.id==="gutter"?"with your fixed quote":"about your quote";
   var subject="Quote request: "+s.name+", "+p.name+", "+a.id;
   var mailto="mailto:"+MAILS.join(",")+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(msg);
   if(channel==="email"&&KEYS.length){
     if(btn){btn.disabled=true;btn.textContent="Sending..."}
     Promise.all(KEYS.map(function(k){return fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:k,subject:subject,from_name:"Blocked Gutters website",name:b.name,email:b.email,phone:b.phone,address:b.address,service:s.name,property:p.name,extras:extras,area:a.id+", "+a.town,message:msg})}).then(function(r){return r.json()}).then(function(j){if(!j.success) throw new Error("not sent")})}))
-      .then(function(){done(b,"<p class=\"qf-sub\">Your request has been sent. We\'ll come back to you with your fixed quote.</p>")})
+      .then(function(){done(b,"<p class=\"qf-sub\">Your request has been sent. We\'ll come back to you "+next+".</p>")})
       .catch(function(){window.location.href=mailto;done(b,opened("Your email app",mailto,true))});
     return;
   }
@@ -94,7 +95,7 @@ function send(b,channel,btn){
   if(mail) window.location.href=url; else window.open(url,"_blank","noopener");
   done(b,opened(mail?"Your email app":"WhatsApp",url,mail));
 }
-function opened(app,url,mail){return '<p class="qf-sub">'+app+' has opened with your request written out. Press send there and we\'ll come back to you with your fixed quote.</p><p class="qf-sub">It didn\'t open? <a href="'+url+'"'+(mail?'':' target="_blank" rel="noopener"')+' data-track="'+(mail?"email":"whatsapp")+'">Open it here</a>, call <a href="tel:'+D.tel+'" data-track="call">'+D.phone+'</a> or email <a href="mailto:'+MAILS[0]+'">'+MAILS[0]+'</a>.</p>'}
+function opened(app,url,mail){var next=svc().id==="gutter"?"with your fixed quote":"about your quote";return '<p class="qf-sub">'+app+' has opened with your request written out. Press send there and we\'ll come back to you '+next+'.</p><p class="qf-sub">It didn\'t open? <a href="'+url+'"'+(mail?'':' target="_blank" rel="noopener"')+' data-track="'+(mail?"email":"whatsapp")+'">Open it here</a>, call <a href="tel:'+D.tel+'" data-track="call">'+D.phone+'</a> or email <a href="mailto:'+MAILS[0]+'">'+MAILS[0]+'</a>.</p>'}
 function done(b,html){
   host.innerHTML='<div class="qf-price"><h3>'+(html.indexOf("has been sent")>-1?"Thank you, ":"Nearly done, ")+esc(b.name.split(" ")[0]||"")+'</h3>'+html+'<div class="qf-nav qf-nav--stack"><button type="button" class="qf-ghost" id="qfChange">Start again</button></div></div>';
   document.getElementById("qfChange").onclick=function(){state=fresh();go(1)};
