@@ -220,6 +220,9 @@ header.nav{position:sticky;top:0;z-index:60;background:var(--ink);border-bottom:
 .hero-ticks svg{flex:0 0 auto;width:22px;height:22px;padding:4px;border-radius:50%;background:var(--brand);color:var(--on-brand)}
 @media(max-width:640px){.hero-ticks{flex-direction:column;align-items:flex-start;width:max-content;max-width:100%;gap:9px}}
 .form .btn-mail{width:100%;justify-content:center;margin-top:10px}
+.hero-trustist{display:flex;justify-content:center;min-height:58px;margin:-14px auto 22px}
+.hero-trustist [ts-widget]{background:#fff;border-radius:14px;padding:4px 16px;box-shadow:0 10px 30px -14px rgba(0,0,0,.7);max-width:100%}
+.hero-trustist [ts-widget]:empty{display:none}
 .hero p.sub{color:var(--on-ink-2);font-size:clamp(1.02rem,2.2vw,1.18rem);margin:14px auto 32px;max-width:54ch}
 .hero-actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
 
