@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-GB">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src https://www.youtube-nocookie.com; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://widget.trustist.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://widgetassets.trustist.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://tile.openstreetmap.org https://cdnjs.cloudflare.com https://widgetassets.trustist.com https://content.trustist.com https://trustist.blob.core.windows.net; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://widget.trustist.com; form-action 'self'; manifest-src 'none'; worker-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src https://www.youtube-nocookie.com; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://widget.trustist.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://widgetassets.trustist.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://tile.openstreetmap.org https://cdnjs.cloudflare.com https://widgetassets.trustist.com https://content.trustist.com https://trustist.blob.core.windows.net; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://widget.trustist.com https://api.web3forms.com; form-action 'self'; manifest-src 'none'; worker-src 'none'; upgrade-insecure-requests">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gutter Cleaning in Surrey and Sussex | Blocked Gutters Ltd</title>
@@ -238,6 +238,15 @@ header.nav{position:sticky;top:0;z-index:60;background:var(--ink);border-bottom:
 .hero-ticks svg{flex:0 0 auto;width:22px;height:22px;padding:4px;border-radius:50%;background:var(--brand);color:var(--on-brand)}
 @media(max-width:640px){.hero-ticks{flex-direction:column;align-items:flex-start;width:max-content;max-width:100%;gap:9px}}
 .form .btn-mail{width:100%;justify-content:center;margin-top:10px}
+
+.contact-grid.contact-solo{grid-template-columns:1fr;max-width:900px}
+.contact-grid.contact-solo .ci-list{grid-template-columns:1fr 1fr;gap:20px 34px}
+.contact-cta{margin-top:28px}
+.about .about-photo{aspect-ratio:3/2}
+.about-more{font-family:var(--display);font-weight:700;color:var(--ink);border-bottom:2px solid var(--brand)}
+.ba-second{background:var(--paper-2)}
+.ba-second .ba-cases{margin-top:0}
+@media(max-width:700px){.contact-grid.contact-solo .ci-list{grid-template-columns:1fr}}
 .hero-trustist{display:flex;justify-content:center;min-height:58px;margin:-14px auto 22px}
 .hero-trustist [ts-widget]{background:#fff;border-radius:14px;padding:4px 16px;box-shadow:0 10px 30px -14px rgba(0,0,0,.7);max-width:100%}
 .hero-trustist [ts-widget]:empty{display:none}
@@ -591,8 +600,14 @@ footer h4{font-family:var(--display);font-weight:700;color:var(--brand-lt);font-
 .qf-wrap{max-width:1040px;display:grid;grid-template-columns:minmax(0,1fr) 250px;column-gap:36px;align-items:start}
 .qf-head{grid-column:1;grid-row:1}
 .qf-card{grid-column:1;grid-row:2}
-.qf-foot{grid-column:1;grid-row:3}
-.qf-foot a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.qf-services{grid-template-columns:repeat(3,1fr)}
+.qf-contact{grid-column:1;grid-row:3;list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qf-contact a{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:var(--r);background:var(--ink-1);border:1px solid rgba(255,255,255,.1);color:#fff;font-family:var(--display);font-weight:700;font-size:.98rem;text-decoration:none;word-break:break-word}
+.qf-contact a:hover{border-color:var(--brand)}
+.qf-contact svg{flex:0 0 auto;width:20px;height:20px;color:var(--brand-lt)}
+.qf-contact small{display:block;font-family:var(--sans);font-weight:400;font-size:.76rem;color:var(--on-ink-2);margin-bottom:1px}
+.qf-plain textarea{width:100%;padding:13px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:var(--ink-2);color:#fff;font:inherit;font-size:16px}
+.qf-mail[disabled]{opacity:.6;cursor:default}
 .qf-video{grid-column:2;grid-row:1 / span 2;margin:0;position:sticky;top:110px;border-radius:var(--r-lg);overflow:hidden;border:1px solid rgba(255,255,255,.14);background:#000;box-shadow:0 24px 60px -30px rgba(0,0,0,.8)}
 .qf-video video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#000}
 @media(max-width:900px){.qf-wrap{display:block}.qf-video{position:static;max-width:240px;margin:22px auto 0}}
@@ -603,7 +618,7 @@ footer h4{font-family:var(--display);font-weight:700;color:var(--brand-lt);font-
 .qf-hello p{color:var(--on-ink-2);margin:0;font-size:.98rem}
 .qf-hello strong{color:#fff}
 .qf-card{margin-top:22px;background:var(--ink-1);border:1px solid rgba(255,255,255,.1);border-radius:var(--r-lg);padding:clamp(18px,3.4vw,32px);scroll-margin-top:96px}
-.qf-progress{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.qf-progress{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .qf-progress span{height:5px;border-radius:5px;background:rgba(255,255,255,.14)}
 .qf-progress span.on{background:var(--brand)}
 .qf-count{font-family:var(--display);font-weight:700;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--on-ink-2);margin:14px 0 14px}
@@ -644,8 +659,7 @@ footer h4{font-family:var(--display);font-weight:700;color:var(--brand-lt);font-
 .qf-hint{color:var(--on-ink-2);font-size:.84rem;font-weight:400;margin:8px 0 0}
 .qf-warn{color:#ffd08a;font-size:.86rem;margin:-6px 0 14px}
 .qf-err{color:#ff8a7a;font-weight:600;margin:0}
-.qf-foot{color:var(--on-ink-2);font-size:.92rem;margin:18px 0 0}
-@media(max-width:560px){.qf-opts{gap:9px}.qf-opt{padding:12px}.qf-name{font-size:.95rem}.qf-desc{font-size:.8rem}.qf-areas{grid-template-columns:1fr}.qf-hello{align-items:flex-start}.qf-nav .btn{flex:1}.qf-nav:has(.qf-send){flex-direction:column-reverse;align-items:stretch}.qf-send{flex-direction:column}}</style>
+@media(max-width:560px){.qf-opts{gap:9px}.qf-opt{padding:12px}.qf-name{font-size:.95rem}.qf-desc{font-size:.8rem}.qf-areas,.qf-services,.qf-contact{grid-template-columns:1fr}.qf-services .qf-opt{flex-direction:row;align-items:center;gap:12px;flex-wrap:wrap}.qf-services .qf-ic{width:84px;margin:0}.qf-hello{align-items:flex-start}.qf-nav .btn{flex:1}.qf-nav:has(.qf-send){flex-direction:column-reverse;align-items:stretch}.qf-send{flex-direction:column}}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://innov8-workflows.github.io/Blocked-Gutters-Demo/#website","url":"https://innov8-workflows.github.io/Blocked-Gutters-Demo/","name":"Blocked Gutters Ltd","publisher":{"@id":"https://innov8-workflows.github.io/Blocked-Gutters-Demo/#business"}},{"@type":"HomeAndConstructionBusiness","@id":"https://innov8-workflows.github.io/Blocked-Gutters-Demo/#business","name":"Blocked Gutters Ltd","legalName":"Blocked Gutters Ltd","url":"https://innov8-workflows.github.io/Blocked-Gutters-Demo/","telephone":"+441372602318","email":"info@blockedgutters.co.uk","image":"https://innov8-workflows.github.io/Blocked-Gutters-Demo/assets/logo.webp","logo":"https://innov8-workflows.github.io/Blocked-Gutters-Demo/assets/logo.webp","founder":{"@type":"Person","name":"Kieran Manser"},"numberOfEmployees":{"@type":"QuantitativeValue","value":4},"address":{"@type":"PostalAddress","streetAddress":"Parkview Way","addressLocality":"Epsom","addressRegion":"Surrey","postalCode":"KT19 8FA","addressCountry":"GB"},"geo":{"@type":"GeoCoordinates","latitude":51.3326,"longitude":-0.2678},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"08:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"09:00","closes":"17:00"}],"areaServed":[{"@type":"City","name":"Epsom"},{"@type":"City","name":"Kingston upon Thames"},{"@type":"City","name":"New Malden"},{"@type":"City","name":"Worcester Park"},{"@type":"City","name":"Surbiton"},{"@type":"City","name":"Tolworth"},{"@type":"City","name":"Thames Ditton"},{"@type":"City","name":"East Molesey"},{"@type":"City","name":"West Molesey"},{"@type":"City","name":"Chessington"},{"@type":"City","name":"Esher"},{"@type":"City","name":"Claygate"},{"@type":"City","name":"Hinchley Wood"},{"@type":"City","name":"Cobham"},{"@type":"City","name":"Walton-on-Thames"},{"@type":"City","name":"Hersham"},{"@type":"City","name":"Weybridge"},{"@type":"City","name":"St George's Hill"},{"@type":"City","name":"Byfleet"},{"@type":"City","name":"Chertsey"},{"@type":"City","name":"Tadworth"},{"@type":"City","name":"Kingswood"},{"@type":"City","name":"Burgh Heath"},{"@type":"City","name":"Ashtead"},{"@type":"City","name":"Leatherhead"},{"@type":"City","name":"Fetcham"},{"@type":"City","name":"Oxshott"},{"@type":"City","name":"Bookham"},{"@type":"City","name":"Effingham"},{"@type":"City","name":"East Horsley"},{"@type":"City","name":"West Horsley"},{"@type":"City","name":"Sutton"},{"@type":"City","name":"Cheam"},{"@type":"City","name":"Belmont"},{"@type":"City","name":"Morden"},{"@type":"City","name":"Carshalton"},{"@type":"City","name":"Wallington"},{"@type":"City","name":"Banstead"},{"@type":"City","name":"Wimbledon"},{"@type":"City","name":"Colliers Wood"},{"@type":"City","name":"Merton"},{"@type":"City","name":"Raynes Park"},{"@type":"City","name":"Croydon"},{"@type":"City","name":"Caterham"},{"@type":"City","name":"Coulsdon"},{"@type":"City","name":"Redhill"},{"@type":"City","name":"Reigate"},{"@type":"City","name":"Betchworth"},{"@type":"City","name":"Dorking"},{"@type":"City","name":"Horley"},{"@type":"City","name":"Godstone"},{"@type":"City","name":"Crawley"},{"@type":"City","name":"Horsham"},{"@type":"City","name":"East Grinstead"},{"@type":"City","name":"Guildford"},{"@type":"City","name":"Godalming"},{"@type":"City","name":"Woking"},{"@type":"City","name":"Send"},{"@type":"City","name":"Twickenham"},{"@type":"City","name":"Richmond"},{"@type":"City","name":"Kew"},{"@type":"City","name":"Teddington"},{"@type":"City","name":"Hampton"},{"@type":"City","name":"Sunbury-on-Thames"},{"@type":"City","name":"Shepperton"}],"sameAs":["https://maps.google.com/?cid=3140245860490022289","https://www.checkatrade.com/trades/blockedgutters","https://www.checkatrade.com/trades/blockedguttersroofandguttercleaning","https://www.facebook.com/infoblockedgutters/","https://www.instagram.com/blocked_gutters/","https://www.youtube.com/@blockedguttersltd3160"],"contactPoint":[{"@type":"ContactPoint","contactType":"customer service","telephone":"+441372602318","email":"info@blockedgutters.co.uk","areaServed":"GB","availableLanguage":"English"}]},{"@type":"WebPage","@id":"https://innov8-workflows.github.io/Blocked-Gutters-Demo/#page","url":"https://innov8-workflows.github.io/Blocked-Gutters-Demo/","name":"Gutter Cleaning in Surrey and Sussex | Blocked Gutters Ltd","description":"Gutter cleaning, roof steam cleaning and new fascias, soffits and gutters across Surrey and Sussex, from our base in Epsom. Free, no obligation quotes.","isPartOf":{"@id":"https://innov8-workflows.github.io/Blocked-Gutters-Demo/#website"},"about":{"@id":"https://innov8-workflows.github.io/Blocked-Gutters-Demo/#business"}}]}</script>
 </head>
 <body>
@@ -767,9 +781,9 @@ footer h4{font-family:var(--display);font-weight:700;color:var(--brand-lt);font-
 <section class="qf pad" id="instant-quote">
   <div class="wrap qf-wrap">
     <div class="qf-head">
-      <span class="eyebrow on-dark">Instant Quote</span>
-      <h2 class="h-sec">Get Your Fixed Quote for a Gutter Clear</h2>
-      <p class="qf-lead">Answer three quick questions about your property, add your details, and we'll come back to you with a fixed quote. It takes under a minute.</p>
+      <span class="eyebrow on-dark">Get Your Free Quote</span>
+      <h2 class="h-sec">Get a Fixed Quote for Your Property</h2>
+      <p class="qf-lead">Answer a few quick questions about the job and your property, add your details, and we'll come back to you with a fixed quote. It takes under a minute.</p>
       <div class="qf-hello">
         <img src="/Blocked-Gutters-Demo/assets/kieran-manser-owner-1.webp" alt="Kieran, director of Blocked Gutters" width="1024" height="1024" loading="lazy">
         <p>Hi, I'm <strong>Kieran</strong>, director of <strong>Blocked Gutters Ltd</strong>. Tell me about your property and I'll send you a fixed quote. Press play to hear from me first.</p>
@@ -777,89 +791,54 @@ footer h4{font-family:var(--display);font-weight:700;color:var(--brand-lt);font-
     </div>
     <figure class="qf-video"><video src="/Blocked-Gutters-Demo/media/owner-intro.mp4" poster="/Blocked-Gutters-Demo/assets/home/owner-intro-poster.webp" controls playsinline preload="none" aria-label="Kieran from Blocked Gutters talks about blocked gutters, 32 seconds, with sound"></video></figure>
     <div class="qf-card">
-      <div class="qf-progress" aria-hidden="true"><span id="qfP1"></span><span id="qfP2"></span><span id="qfP3"></span><span id="qfP4"></span></div>
-      <p class="qf-count" id="qfCount">Step 1 of 4</p>
-      <div id="qfHost" data-wa="447931902710" data-tel="01372602318" data-phone="01372 602318" data-email="info@blockedgutters.co.uk" data-owner="Kieran">
-        <noscript><p class="qf-sub">The instant quote needs JavaScript. Call 01372 602318 or use the form below and we'll send you a fixed quote.</p></noscript>
+      <div class="qf-progress" aria-hidden="true"><span id="qfP1"></span><span id="qfP2"></span><span id="qfP3"></span><span id="qfP4"></span><span id="qfP5"></span></div>
+      <p class="qf-count" id="qfCount">Step 1 of 5</p>
+      <div id="qfHost" data-wa="447931902710" data-tel="07931902710" data-phone="07931 902710" data-email="info@blockedgutters.co.uk,kieranmanser@googlemail.com" data-w3="" data-owner="Kieran">
+        <noscript>
+          <p class="qf-sub">Tell us about the job here and it will open in your email app, or call 07931 902710.</p>
+          <form class="qf-plain" action="mailto:info@blockedgutters.co.uk,kieranmanser@googlemail.com" method="post" enctype="text/plain">
+            <div class="qf-field"><label for="qn-name">Name</label><input id="qn-name" name="Name" autocomplete="name" required></div>
+            <div class="qf-field"><label for="qn-phone">Phone</label><input id="qn-phone" name="Phone" type="tel" autocomplete="tel" required></div>
+            <div class="qf-field"><label for="qn-pc">Postcode</label><input id="qn-pc" name="Postcode" autocomplete="postal-code" required></div>
+            <div class="qf-field"><label for="qn-job">What needs doing</label><textarea id="qn-job" name="Job" rows="3" required></textarea></div>
+            <button type="submit" class="btn btn-brand">Send by email</button>
+          </form>
+        </noscript>
       </div>
     </div>
-    <p class="qf-foot">For roof cleaning, UPVC cleaning, new gutters, fascias and soffits, or anything over two storeys, call us on <a href="tel:01372602318" data-track="call">01372 602318</a> or use the contact form.</p>
+
+    <ul class="qf-contact" aria-label="Other ways to reach us">
+      <li><a href="tel:07931902710" data-track="call"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span><small>Call Kieran</small>07931 902710</span></a></li>
+      <li><a href="https://wa.me/447931902710?text=Hi%20Kieran%2C%20I%20found%20you%20on%20your%20website%20and%20would%20like%20a%20quote." target="_blank" rel="noopener" data-track="whatsapp"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span><small>WhatsApp</small>Message us</span></a></li>
+      <li><a href="mailto:info@blockedgutters.co.uk" data-track="email"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span><small>Email</small>info@blockedgutters.co.uk</span></a></li>
+      <li><a href="tel:01372602318" data-track="call"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span><small>Office, Mon to Sat 8am to 7pm</small>01372 602318</span></a></li>
+    </ul>
   </div>
 </section>
 <script src="/Blocked-Gutters-Demo/assets/quote.js" defer></script>
 
-<section class="services pad" id="services">
+<section class="vids pad" id="videos">
   <div class="wrap center">
-    <span class="eyebrow">What We Do</span>
-    <h2 class="h-sec">Our Gutter and Roof Services</h2>
-    <p class="lead">From a single blocked downpipe to a whole new roofline, cleaned, cleared or replaced.</p>
+    <span class="eyebrow">Seen This at Home?</span>
+    <h2 class="h-sec">What a Blocked Gutter Does in the Rain</h2>
+    <p class="lead">Clips from our own jobs: water pouring over a blocked downpipe, a gutter packed with moss, what was inside one downpipe, and the gutters being cleaned.</p>
   </div>
   <div class="wrap">
-    <div class="svc-grid">
-      <article class="svc-photo">
-        <div class="svc-bg" style="background-image:url('/Blocked-Gutters-Demo/assets/home/gutter-clearing-choked-grass-moss-1.webp')" role="img" aria-label="A gutter choked with grass and moss along the edge of a roof"></div>
-        <div class="svc-body">
-          <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
-          <h3>Gutter Clearing</h3>
-          <p>Gutters cleared with the Sky-Vac system and safe ladder access, left free flowing with no mess.</p>
-          <a class="svc-go" href="gutter-cleaning-roof-cleaning/" aria-label="Gutter Clearing: see the jobs and how we do them">See more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-        </div>
-      </article>
-      <article class="svc-photo">
-        <div class="svc-bg" style="background-image:url('/Blocked-Gutters-Demo/assets/home/downpipes-unblocked-gutter-run-full-1.webp')" role="img" aria-label="A gutter cleared out, seen along the edge of a mossy roof"></div>
-        <div class="svc-body">
-          <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
-          <h3>Downpipes Unblocked</h3>
-          <p>Blocked downpipes, outlets and swan necks cleared, so the water goes where it should.</p>
-          <a class="svc-go" href="gutter-cleaning-roof-cleaning/" aria-label="Downpipes Unblocked: see the jobs and how we do them">See more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-        </div>
-      </article>
-      <article class="svc-photo">
-        <div class="svc-bg" style="background-image:url('/Blocked-Gutters-Demo/assets/home/new-upvc-gutters-black-white-soffit-1.webp')" role="img" aria-label="New black UPVC guttering on a white soffit"></div>
-        <div class="svc-body">
-          <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
-          <h3>New UPVC Gutters</h3>
-          <p>New UPVC gutters and downpipes, priced in writing by the tradesman who fits them.</p>
-          <a class="svc-go" href="new-gutters-fascias-soffits/" aria-label="New UPVC Gutters: see the jobs and how we do them">See more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-        </div>
-      </article>
-      <article class="svc-photo">
-        <div class="svc-bg" style="background-image:url('/Blocked-Gutters-Demo/assets/home/fascias-and-soffits-boards-stripped-1.webp')" role="img" aria-label="Old fascia boards stripped back during a roofline replacement"></div>
-        <div class="svc-body">
-          <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
-          <h3>Fascias and Soffits</h3>
-          <p>Tired timber boards stripped out and replaced with new UPVC fascias and soffits.</p>
-          <a class="svc-go" href="new-gutters-fascias-soffits/" aria-label="Fascias and Soffits: see the jobs and how we do them">See more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-        </div>
-      </article>
-      <article class="svc-photo">
-        <div class="svc-bg" style="background-image:url('/Blocked-Gutters-Demo/assets/home/roof-moss-removal-steam-cleaning-mossy-1.webp')" role="img" aria-label="A tiled roof being steam cleaned from a scaffold tower"></div>
-        <div class="svc-body">
-          <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
-          <h3>Roof Moss Removal</h3>
-          <p>Moss lifted with super-heated steam, not high pressure, then treated with biodegradable biocide.</p>
-          <a class="svc-go" href="services/roof-cleaning-moss-removal/" aria-label="Roof Moss Removal: see the jobs and how we do them">See more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-        </div>
-      </article>
-      <article class="svc-photo">
-        <div class="svc-bg" style="background-image:url('/Blocked-Gutters-Demo/assets/home/upvc-and-exterior-cleaning-white-fascia-green-1.webp')" role="img" aria-label="White UPVC fascia and gutter with green growth on it"></div>
-        <div class="svc-body">
-          <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
-          <h3>UPVC and Exterior Cleaning</h3>
-          <p>Green and black growth cleaned off fascias, soffits, stone, brick, patios and decking.</p>
-          <a class="svc-go" href="services/upvc-cleaning/" aria-label="UPVC and Exterior Cleaning: see the jobs and how we do them">See more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-        </div>
-      </article>
+    <div class="clip-grid">
+      <figure class="clip"><video src="media/c-overflow1.mp4" poster="/Blocked-Gutters-Demo/assets/home/c-overflow1-poster.webp" muted loop playsinline preload="none" aria-label="Rain water pouring over the top of a black downpipe on a rendered house"></video><figcaption>Overflowing in Heavy Rain<small>The downpipe is blocked, so the water comes over the top</small></figcaption></figure>
+      <figure class="clip"><video src="media/c-gutter.mp4" poster="/Blocked-Gutters-Demo/assets/home/c-gutter-poster.webp" muted loop playsinline preload="none" aria-label="A gutter packed with moss and mud, then the same gutter cleared with the vacuum"></video><figcaption>A Gutter Packed With Moss<small>And the same gutter after we cleared it</small></figcaption></figure>
+      <figure class="clip"><video src="media/c-downpipe.mp4" poster="/Blocked-Gutters-Demo/assets/home/c-downpipe-poster.webp" muted loop playsinline preload="none" aria-label="A white downpipe taken apart and a long plug of roots and mud pulled out of it"></video><figcaption>What Was Inside the Downpipe<small>Taken apart, emptied and put back</small></figcaption></figure>
+      <figure class="clip"><video src="media/c-vac.mp4" poster="/Blocked-Gutters-Demo/assets/home/c-vac-poster.webp" muted loop playsinline preload="none" aria-label="The vacuum pole working along the gutter of a block of flats, seen from above"></video><figcaption>Gutters Being Cleaned<small>The vacuum pole working along the eaves from the ground</small></figcaption></figure>
     </div>
-    <div class="see-all"><a class="btn btn-outline" href="services/">See All Services <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+    <div class="see-all"><a class="btn btn-brand" href="#instant-quote">Get a Free Quote</a></div>
   </div>
 </section>
 
 <section class="ba pad" id="ba">
   <div class="wrap center">
     <span class="eyebrow">See The Difference</span>
-    <h2 class="h-sec">Before and After</h2>
-    <p class="lead">Two roofs and a roofline, from how they started to how they were left.</p>
+    <h2 class="h-sec">Roof Cleaning, Before and After</h2>
+    <p class="lead">Two roofs, from how they started to how they were left.</p>
   </div>
   <div class="wrap">
     <div class="ba-cases">
@@ -897,6 +876,19 @@ footer h4{font-family:var(--display);font-weight:700;color:var(--brand-lt);font-
         </div>
       </article>
 
+    </div>
+  </div>
+</section>
+
+<section class="ba ba-second pad" id="ba-roofline">
+  <div class="wrap center">
+    <span class="eyebrow">See The Difference</span>
+    <h2 class="h-sec">New Gutters and Fascias, Before and After</h2>
+    <p class="lead">The same corner of one house, with the old roofline off and the new one fitted.</p>
+  </div>
+  <div class="wrap">
+    <div class="ba-cases">
+
       <article class="case case--slider case--wide">
         <div class="case-media">
           <div class="case-frame ba-slider" id="baSlider2" style="--pos:50%">
@@ -917,45 +909,6 @@ footer h4{font-family:var(--display);font-weight:700;color:var(--brand-lt);font-
       </article>
 
     </div>
-  </div>
-</section>
-
-<section class="gallery pad" id="work">
-  <div class="wrap center">
-    <span class="eyebrow">Recent Work</span>
-    <h2 class="h-sec">Project Gallery</h2>
-    <p class="lead">Roofs, gutters and rooflines from recent jobs across Surrey.</p>
-  </div>
-  <div class="wrap">
-    <div class="gal-grid" id="galGrid">
-      <div class="gal-item t-big"><img src="/Blocked-Gutters-Demo/assets/home/roof-moss-removal-hipped-cleaned-tolworth-1.webp" alt="A hipped roof from above, half cleaned, with a ladder against it" loading="lazy"><span class="gal-cap">Roof Clean, Halfway Through</span></div>
-      <div class="gal-item"><img src="/Blocked-Gutters-Demo/assets/home/new-upvc-gutters-black-1.webp" alt="New black UPVC guttering fitted under a white soffit" loading="lazy"><span class="gal-cap">New Black UPVC Guttering</span></div>
-      <div class="gal-item"><img src="/Blocked-Gutters-Demo/assets/home/van-outside-house-1.webp" alt="The Blocked Gutters van outside a house with a mossy roof" loading="lazy"><span class="gal-cap">The Van on a Job</span></div>
-      <div class="gal-item t-wide"><img src="/Blocked-Gutters-Demo/assets/home/roof-moss-removal-clean-clay-tile-2.webp" alt="A clean clay tile roof seen from a cherry picker" loading="lazy"><span class="gal-cap">Roof Cleaned by Cherry Picker</span></div>
-      <div class="gal-item t-wide"><img src="/Blocked-Gutters-Demo/assets/home/roof-cleaning-detached-house-dusk-1.webp" alt="A detached house at dusk with the Blocked Gutters van on the drive" loading="lazy"><span class="gal-cap">Detached House, Roof Cleaning</span></div>
-      <div class="gal-item t-wide t-last"><img src="/Blocked-Gutters-Demo/assets/home/roof-moss-removal-mossy-sunrise-tolworth-1.webp" alt="A mossy roof at sunrise before cleaning" loading="lazy"><span class="gal-cap">Moss Before a Roof Clean</span></div>
-      <div class="gal-item" hidden><img src="/Blocked-Gutters-Demo/assets/home/new-upvc-gutters-fascia-replacement-1.webp" alt="Old guttering and fascia before replacement" loading="lazy"><span class="gal-cap">Old Guttering Before Replacement</span></div>
-      <div class="gal-item" hidden><img src="/Blocked-Gutters-Demo/assets/home/roof-cleaning-van-driveway-job-1.webp" alt="The Blocked Gutters van parked on a driveway job" loading="lazy"><span class="gal-cap">Van on a Driveway Job</span></div>
-    </div>
-    <div class="see-all"><a class="btn btn-outline" href="our-work/" id="workOpen">See All Our Work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
-    <div class="gal-count"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg><span id="galCount">8</span> project photographs</div>
-  </div>
-</section>
-
-<section class="vids pad" id="videos">
-  <div class="wrap center">
-    <span class="eyebrow">Seen This at Home?</span>
-    <h2 class="h-sec">What a Blocked Gutter Does in the Rain</h2>
-    <p class="lead">Clips from our own jobs: water pouring over the gutter instead of down the pipe, what was inside one downpipe, and a roof being treated.</p>
-  </div>
-  <div class="wrap">
-    <div class="clip-grid">
-      <figure class="clip"><video src="media/c-overflow1.mp4" poster="/Blocked-Gutters-Demo/assets/home/c-overflow1-poster.webp" muted loop playsinline preload="none" aria-label="Rain water pouring over the top of a black downpipe on a rendered house"></video><figcaption>Overflowing in Heavy Rain<small>The downpipe is blocked, so the water comes over the top</small></figcaption></figure>
-      <figure class="clip"><video src="media/c-overflow2.mp4" poster="/Blocked-Gutters-Demo/assets/home/c-overflow2-poster.webp" muted loop playsinline preload="none" aria-label="Water running over a gutter and down a brick wall beside the downpipe"></video><figcaption>Water Down the Brickwork<small>A full gutter spills at the joint and soaks the wall</small></figcaption></figure>
-      <figure class="clip"><video src="media/c-downpipe.mp4" poster="/Blocked-Gutters-Demo/assets/home/c-downpipe-poster.webp" muted loop playsinline preload="none" aria-label="A white downpipe taken apart and a long plug of roots and mud pulled out of it"></video><figcaption>What Was Inside the Downpipe<small>Taken apart, emptied and put back</small></figcaption></figure>
-      <figure class="clip"><video src="media/c-roof.mp4" poster="/Blocked-Gutters-Demo/assets/home/c-roof-poster.webp" muted loop playsinline preload="none" aria-label="A tiled roof being treated from the ground with a long pole, then the Blocked Gutters van"></video><figcaption>Roof Treated From the Ground<small>Moss removal and biocide treatment</small></figcaption></figure>
-    </div>
-    <div class="see-all"><a class="btn btn-brand" href="#instant-quote">Get a Free Quote</a></div>
   </div>
 </section>
 
@@ -989,7 +942,7 @@ footer h4{font-family:var(--display);font-weight:700;color:var(--brand-lt);font-
           <div><h3>Local to Epsom</h3><p>Based in Epsom and working throughout Surrey and Sussex.</p></div>
         </li>
       </ul>
-      <a class="btn btn-brand why-cta" href="#contact">Speak to Our Team <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <a class="btn btn-brand why-cta" href="#instant-quote">Speak to Our Team <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
     </div>
     <div class="why-photo"><img src="/Blocked-Gutters-Demo/assets/home/orange-sign-written-1.webp" alt="The orange sign-written Blocked Gutters van" loading="lazy"></div>
   </div>
@@ -1120,14 +1073,13 @@ footer h4{font-family:var(--display);font-weight:700;color:var(--brand-lt);font-
 <section class="about pad" id="about">
   <div class="wrap about-grid">
     <div class="about-photo">
-      <img src="/Blocked-Gutters-Demo/assets/home/black-van-parked-1.webp" alt="The black Blocked Gutters van parked at a job" loading="lazy">
-      <div class="about-inset"><img src="/Blocked-Gutters-Demo/assets/home/golf-club-hole-1.webp" alt="A golf course hole sign sponsored by Blocked Gutters" loading="lazy"></div>
+      <img src="/Blocked-Gutters-Demo/assets/home/about-team.webp" alt="Kevin, Max and Pete of Blocked Gutters, each beside a sign written van" loading="lazy">
     </div>
     <div>
       <span class="eyebrow">About Us</span>
-      <h2 class="h-sec" style="margin-bottom:18px">The Team Behind Blocked Gutters Ltd</h2>
-      <p>Blocked Gutters Ltd is run by Kieran Manser from Epsom. We specialise in gutter cleaning, roof moss removal and the installation of UPVC fascias, soffits and gutter systems, and we have been on Checkatrade since July 2015.</p>
-      <p>Roof moss comes off with super-heated steam rather than high-pressure cold water, and the roof is then treated with biodegradable biocides so it stays cleaner for longer. Our uniformed team and sign-written vans are a familiar sight across Surrey.</p>
+      <h2 class="h-sec" style="margin-bottom:18px">Meet Kieran and the Team</h2>
+      <p>Hi, I'm Kieran Manser, and I run Blocked Gutters Ltd from Epsom with Kevin, Max and Pete. We specialise in gutter cleaning, roof moss removal and the installation of UPVC fascias, soffits and gutter systems, and we have been on Checkatrade since July 2015.</p>
+      <p><a class="about-more" href="#instant-quote">Watch my introduction and get a quote</a></p>
       <style>
 .cm{margin:22px 0 24px}
 .cm-label{display:block;font-family:var(--font-display);font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--fg-muted);margin-bottom:10px}
@@ -1187,15 +1139,15 @@ a.cm-chip:hover{border-color:var(--card-line-hi);transform:translateY(-2px)}
 </section>
 
 <section class="contact pad" id="contact">
-  <div class="wrap contact-grid">
+  <div class="wrap contact-grid contact-solo">
     <div class="contact-info">
       <span class="eyebrow">Get In Touch</span>
-      <h2 class="h-sec">Request Your Free Quote</h2>
-      <p class="lead">Tell us about the job and we'll come back to you with a free, no-obligation quote. Prefer to talk? Give us a call or drop us a WhatsApp.</p>
+      <h2 class="h-sec">Contact Blocked Gutters Ltd</h2>
+      <p class="lead">Prefer to talk? Give us a call, send a WhatsApp or drop us an email. For a fixed quote, the form at the top of the page takes under a minute.</p>
       <ul class="ci-list">
         <li>
           <span class="ci-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
-          <div><div class="lbl">Call us</div><a class="val" href="tel:01372602318" data-track="call">01372 602318</a> <span class="val" style="font-weight:500">or </span><a class="val" href="tel:07931902710" data-track="call">07931 902710</a></div>
+          <div><div class="lbl">Call us</div><a class="val" href="tel:07931902710" data-track="call">07931 902710</a> <span class="val" style="font-weight:500">or </span><a class="val" href="tel:01372602318" data-track="call">01372 602318</a></div>
         </li>
         <li>
           <span class="ci-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
@@ -1214,40 +1166,8 @@ a.cm-chip:hover{border-color:var(--card-line-hi);transform:translateY(-2px)}
         <a href="https://www.facebook.com/infoblockedgutters/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
         <a href="https://wa.me/447931902710?text=Hi%20Kieran%2C%20I%20found%20you%20on%20your%20website%20and%20would%20like%20a%20quote." target="_blank" rel="noopener" aria-label="WhatsApp" data-track="whatsapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg></a>
       </div>
+      <a class="btn btn-brand contact-cta" href="#instant-quote">Get Your Free Quote</a>
     </div>
-    <form class="form" id="quoteForm" novalidate>
-      <h3>Send us a message</h3>
-      <p class="fsub">Fill this in and send it by WhatsApp or by email, whichever you prefer.</p>
-      <div class="f2">
-        <div class="field"><label for="cf-name">Your name</label><input id="cf-name" name="name" type="text" autocomplete="name" placeholder="e.g. Jane Smith"></div>
-        <div class="field"><label for="cf-phone">Phone number</label><input id="cf-phone" name="phone" type="tel" autocomplete="tel" placeholder="e.g. 07000 000000"></div>
-      </div>
-      <div class="field"><label for="cf-service">What do you need?</label>
-        <select id="cf-service" name="service">
-          <option value="">Please choose</option>
-          <option>Gutter Clearing</option>
-          <option>Downpipes Unblocked</option>
-          <option>New UPVC Gutters</option>
-          <option>Fascias and Soffits</option>
-          <option>Roof Moss Removal</option>
-          <option>UPVC and Exterior Cleaning</option>
-          <option>Something else</option>
-        </select>
-      </div>
-      <div class="field"><label for="cf-msg">Details</label><textarea id="cf-msg" name="detail" placeholder="What needs doing, your town or postcode and any timescale."></textarea></div>
-      <button class="btn btn-wa" type="submit">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
-        Send via WhatsApp
-      </button>
-      <button class="btn btn-outline btn-mail" type="submit" name="channel" value="email">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-        Send by Email
-      </button>
-      <p class="form-note">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-        No spam. Nothing is sent until you press send in WhatsApp or your email app.
-      </p>
-    </form>
   </div>
 </section>
 
@@ -1256,9 +1176,9 @@ a.cm-chip:hover{border-color:var(--card-line-hi);transform:translateY(-2px)}
     <h2>Gutters Overflowing Again?</h2>
     <p>Get a free, no-obligation quote from a trusted local team. Call today or send a quick message.</p>
     <div class="final-actions">
-      <a class="btn btn-brand" href="tel:01372602318" data-track="call">
+      <a class="btn btn-brand" href="tel:07931902710" data-track="call">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        Call 01372 602318
+        Call 07931 902710
       </a>
       <a class="btn btn-wa" href="https://wa.me/447931902710?text=Hi%20Kieran%2C%20I%20found%20you%20on%20your%20website%20and%20would%20like%20a%20quote." target="_blank" rel="noopener" data-track="whatsapp">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
@@ -1329,14 +1249,6 @@ a.cm-chip:hover{border-color:var(--card-line-hi);transform:translateY(-2px)}
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
   <span class="wa-label">Chat on WhatsApp</span>
 </a>
-
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Project photo">
-  <button class="lb-close" id="lbClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
-  <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
-  <img id="lbImg" src="data:," alt="">
-  <button class="lb-nav lb-next" id="lbNext" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-  <div class="lb-cap" id="lbCap"></div>
-</div>
 
 <script src="https://widget.trustist.com/WEspkH3gTkmd4BTVHrrdRA/trustistreviewer.js"></script>
 <script>
@@ -1625,59 +1537,8 @@ a.cm-chip:hover{border-color:var(--card-line-hi);transform:translateY(-2px)}
     document.addEventListener("visibilitychange", function(){ if (document.hidden) clearInterval(timer); else reset(); });
   })();
 
-  (function(){
-    var items = Array.prototype.slice.call(document.querySelectorAll("#galGrid .gal-item"));
-    var lb = document.getElementById("lightbox"), lbImg = document.getElementById("lbImg"), lbCap = document.getElementById("lbCap");
-    var ci = 0;
-    document.getElementById("galCount").textContent = items.length;
-    function show(){
-      var im = items[ci].querySelector("img"), cap = items[ci].querySelector(".gal-cap");
-      lbImg.src = im.src; lbImg.alt = im.alt;
-      lbCap.innerHTML = (cap ? cap.textContent : "") + "<small>" + (ci + 1) + " of " + items.length + "</small>";
-    }
-    function open(n){ ci = n; show(); lb.classList.add("open"); document.body.style.overflow = "hidden"; }
-    function close(){ lb.classList.remove("open"); document.body.style.overflow = ""; }
-    function nav(d){ ci = (ci + d + items.length) % items.length; show(); }
-    items.forEach(function(it, n){ it.addEventListener("click", function(){ open(n); }); });
-    var wo = document.getElementById("workOpen");
-    wo.addEventListener("click", function(e){ if (!wo.hasAttribute("data-panel")) return; e.preventDefault(); open(0); });
-    document.getElementById("lbClose").addEventListener("click", close);
-    document.getElementById("lbPrev").addEventListener("click", function(e){ e.stopPropagation(); nav(-1); });
-    document.getElementById("lbNext").addEventListener("click", function(e){ e.stopPropagation(); nav(1); });
-    lb.addEventListener("click", function(e){ if (e.target === lb) close(); });
-    document.addEventListener("keydown", function(e){
-      if (!lb.classList.contains("open")) return;
-      if (e.key === "Escape") close();
-      if (e.key === "ArrowLeft") nav(-1);
-      if (e.key === "ArrowRight") nav(1);
-    });
-  })();
-
-  document.getElementById("quoteForm").addEventListener("submit", function(e){
-    e.preventDefault();
-    var f = e.target;
-    var v = function(k){ return (f.elements[k] && f.elements[k].value || "").trim(); };
-    if (!v("name") || !v("phone")){
-      var bad = !v("name") ? f.elements.name : f.elements.phone;
-      bad.focus();
-      bad.style.borderColor = "#E4574C";
-      setTimeout(function(){ bad.style.borderColor = ""; }, 2200);
-      return;
-    }
-    var lines = ["Hi Kieran, I found you on your website and would like a quote.", "", "Name: " + v("name"), "Phone: " + v("phone")];
-    if (v("service")) lines.push("Service: " + v("service"));
-    if (v("detail")) lines.push("Details: " + v("detail"));
-    if (e.submitter && e.submitter.value === "email"){
-      window.location.href = "mailto:info@blockedgutters.co.uk?subject=" + encodeURIComponent("Quote request from " + v("name")) + "&body=" + encodeURIComponent(lines.join("\n"));
-      return;
-    }
-    var url = "https://wa.me/" + WA + "?text=" + encodeURIComponent(lines.join("\n"));
-    var win = window.open(url, "_blank");
-    if (!win) window.location.href = url;
-  });
 })();
 </script>
-
 
 </body>
 </html>

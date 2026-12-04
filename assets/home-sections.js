@@ -150,31 +150,6 @@ if(document.querySelector("#revTrack")){
     document.addEventListener("visibilitychange", function(){ if (document.hidden) clearInterval(timer); else reset(); });
   })();
 }
-var WA = "447931902710";
-if(document.querySelector("#quoteForm")){
-  document.getElementById("quoteForm").addEventListener("submit", function(e){
-    e.preventDefault();
-    var f = e.target;
-    var v = function(k){ return (f.elements[k] && f.elements[k].value || "").trim(); };
-    if (!v("name") || !v("phone")){
-      var bad = !v("name") ? f.elements.name : f.elements.phone;
-      bad.focus();
-      bad.style.borderColor = "#E4574C";
-      setTimeout(function(){ bad.style.borderColor = ""; }, 2200);
-      return;
-    }
-    var lines = ["Hi Kieran, I found you on your website and would like a quote.", "", "Name: " + v("name"), "Phone: " + v("phone")];
-    if (v("service")) lines.push("Service: " + v("service"));
-    if (v("detail")) lines.push("Details: " + v("detail"));
-    if (e.submitter && e.submitter.value === "email"){
-      window.location.href = "mailto:info@blockedgutters.co.uk?subject=" + encodeURIComponent("Quote request from " + v("name")) + "&body=" + encodeURIComponent(lines.join("\n"));
-      return;
-    }
-    var url = "https://wa.me/" + WA + "?text=" + encodeURIComponent(lines.join("\n"));
-    var win = window.open(url, "_blank");
-    if (!win) window.location.href = url;
-  });
-}
 if(document.getElementById("owGrid")){(function(){
   var items=Array.prototype.slice.call(document.querySelectorAll("#owGrid .ow-item"));
   var lb=document.getElementById("lightbox"),lbImg=document.getElementById("lbImg"),lbCap=document.getElementById("lbCap"),ci=0;
