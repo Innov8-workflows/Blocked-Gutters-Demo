@@ -1000,7 +1000,6 @@ a.town-card:hover .town-go{color:var(--brand-dp);transform:translateX(3px)}
 .qf-price{text-align:center}
 .qf-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
 .qf-chips span{font-family:var(--display);font-weight:700;font-size:.8rem;padding:6px 12px;border-radius:999px;background:var(--ink-2);border:1px solid rgba(255,255,255,.14)}
-.qf-chips .hl{background:rgba(var(--brand-rgb),.18);border-color:var(--brand);color:#fff}
 .qf-field{margin:0 0 14px}
 .qf-field label,.qf-addr legend{display:block;font-family:var(--display);font-weight:700;font-size:.86rem;color:#fff;margin:0 0 6px}
 .qf-field input,.qf-field select{width:100%;padding:13px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:var(--ink-2);color:#fff;font:inherit;font-size:16px}
