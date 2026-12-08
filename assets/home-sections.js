@@ -57,7 +57,10 @@ if(document.querySelector("#revTrack")){
   (function(){
     
     
+    
     var reviews = [
+      {src:"g", h:"John White", w:"Google review", t:"Great team, impressed with the work done cleaning our gutters, they were on time, clean and friendly. Would recommend them to anyone needing gutters cleaned"},
+      {src:"c", h:"Verified reviewer", w:"Job location SM2", t:"Great service. Professional  and friendly and always leaves everything clean and tidy. Would highly recommend for gutter cleaning which we had done."},
       {src:"g", h:"Stephanie", w:"Google review", t:"Fantastic company - sent an enquiry- booked work in for next day, with recent heavy rains all problems fixed at a far price. Can’t ask for more"},
       {src:"c", h:"Amanda R", w:"Job location GU21", t:"Really efficient in mending and then also clearing my gutter. Heavy rained followed quite quickly after the repair and everything was secure and working beautifully. Polite and courteous tradesman and easy to book in."},
       {src:"g", h:"J A", w:"Google review", t:"Really great service from these guys today. I had to postpone once due to personal issues, and they had to postpone once due to adverse weather, but they were understanding and helpful throughout. Had the gutters cleared, with repair work done where needed, and bird spikes fitted. All for a fixed price. I won’t be using anyone else for my gutter work. Highly recommended!"},
