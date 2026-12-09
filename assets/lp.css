@@ -68,7 +68,7 @@
 .lp-areas li{display:flex;gap:12px;align-items:baseline}
 .lp-areas b{font-family:var(--display);font-weight:900;color:var(--brand);min-width:2.2em}
 .lp-final{position:relative;isolation:isolate;overflow:hidden;background-color:var(--ink);background-size:cover;background-repeat:no-repeat;color:#fff;text-align:center;padding:clamp(64px,10vw,110px) 0}
-.lp-final::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(var(--ink-rgb),.72) 0%,rgba(var(--ink-rgb),.66) 50%,rgba(var(--ink-rgb),.86) 100%)}
+.lp-final::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(var(--ink-rgb),.6) 0%,rgba(var(--ink-rgb),.52) 50%,rgba(var(--ink-rgb),.8) 100%)}
 .lp-final h2,.lp-final p{text-shadow:0 2px 16px rgba(0,0,0,.5)}
 .lp-final h2{font-family:var(--display);font-weight:900;font-size:clamp(1.5rem,4vw,2.2rem);color:#fff;margin:0 0 8px}
 .lp-final p{color:#fff;margin:0 0 20px}
