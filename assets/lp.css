@@ -67,9 +67,11 @@
 .lp-areas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px 24px}
 .lp-areas li{display:flex;gap:12px;align-items:baseline}
 .lp-areas b{font-family:var(--display);font-weight:900;color:var(--brand);min-width:2.2em}
-.lp-final{background:var(--ink);color:#fff;text-align:center;padding:48px 0}
+.lp-final{position:relative;isolation:isolate;overflow:hidden;background-color:var(--ink);background-size:cover;background-repeat:no-repeat;color:#fff;text-align:center;padding:clamp(64px,10vw,110px) 0}
+.lp-final::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(var(--ink-rgb),.72) 0%,rgba(var(--ink-rgb),.66) 50%,rgba(var(--ink-rgb),.86) 100%)}
+.lp-final h2,.lp-final p{text-shadow:0 2px 16px rgba(0,0,0,.5)}
 .lp-final h2{font-family:var(--display);font-weight:900;font-size:clamp(1.5rem,4vw,2.2rem);color:#fff;margin:0 0 8px}
-.lp-final p{color:var(--on-ink-2);margin:0 0 18px}
+.lp-final p{color:#fff;margin:0 0 20px}
 .lp-foot{background:var(--ink);border-top:1px solid rgba(255,255,255,.08);color:var(--on-ink-2);font-size:.84rem;padding:16px 0 calc(16px + env(safe-area-inset-bottom))}
 .lp-foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 .lp-foot a{color:#fff}
