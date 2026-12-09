@@ -251,6 +251,7 @@ a.town-card:hover .town-go{color:var(--brand-dp);transform:translateX(3px)}
 .qf-hello strong{color:#fff}
 .qf-card{margin-top:22px;background:var(--ink-1);border:1px solid rgba(255,255,255,.1);border-radius:var(--r-lg);padding:clamp(18px,3.4vw,32px);scroll-margin-top:96px}
 .qf-progress{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.qf-progress--4{grid-template-columns:repeat(4,1fr)}
 .qf-progress span{height:5px;border-radius:5px;background:rgba(255,255,255,.14)}
 .qf-progress span.on{background:var(--brand)}
 .qf-count{font-family:var(--display);font-weight:700;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--on-ink-2);margin:14px 0 14px}
