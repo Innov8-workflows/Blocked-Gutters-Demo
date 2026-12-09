@@ -36,6 +36,9 @@ if(gate&&(awId||gaId)){
   });
 }
 
+var hm=document.getElementById("heroMedia");
+if(hm){var hv=hm.querySelector("video"),narrow=window.matchMedia("(max-width: 900px), (orientation: portrait)").matches,u=hv&&hv.getAttribute(narrow?"data-m":"data-d");if(u){hv.muted=true;hv.src=u;var hp=hv.play();if(hp&&hp.catch)hp.catch(function(){})}}
+
 var still=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var vids=Array.prototype.slice.call(document.querySelectorAll("video[data-inview]"));
 if(still||!("IntersectionObserver" in window)) vids.forEach(function(v){v.controls=true});
