@@ -1,5 +1,5 @@
 (function(){"use strict";
-var root=document.documentElement, awId=root.getAttribute("data-aw")||"", awLead=root.getAttribute("data-aw-lead")||"", gaId=root.getAttribute("data-ga")||"";
+var root=document.documentElement, awId=root.getAttribute("data-aw")||"", awLead=root.getAttribute("data-aw-lead")||"", awCall=root.getAttribute("data-aw-call")||"", gaId=root.getAttribute("data-ga")||"";
 var y=document.getElementById("yr"); if(y) y.textContent=new Date().getFullYear();
 var gate=document.getElementById("cc"), KEY="bg-consent", started=false, q=[];
 function startTrackers(){
@@ -16,6 +16,7 @@ function startTrackers(){
 function e164(p){var d=String(p||"").replace(/[^0-9+]/g,"");if(d.indexOf("+")===0)return d;if(d.indexOf("0")===0)return "+44"+d.slice(1);return d?"+"+d:""}
 function fire(lead){
   if(!window.gtag) return;
+  if(lead.call){ if(gaId) window.gtag("event","contact_call"); if(awId&&awCall) window.gtag("event","conversion",{send_to:awId+"/"+awCall}); return }
   if(lead.email||lead.phone) window.gtag("set","user_data",{email:lead.email||undefined,phone_number:e164(lead.phone)||undefined});
   if(gaId) window.gtag("event","generate_lead",{service:lead.service,method:lead.channel});
   if(awId&&awLead) window.gtag("event","conversion",{send_to:awId+"/"+awLead});
@@ -23,6 +24,8 @@ function fire(lead){
 
 window.bgAdsLead=function(lead){ if(!awId&&!gaId) return; if(!started){q.push(lead);return} fire(lead) };
 function flush(){var c=q.slice();q.length=0;c.forEach(fire)}
+
+document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest('a[href^="tel:"]'):null;if(!a||(!awCall&&!gaId))return;if(!started){q.push({call:1});return}fire({call:1})});
 if(gate&&(awId||gaId)){
   var stored=null; try{stored=localStorage.getItem(KEY)}catch(e){}
   if(stored==="yes"){startTrackers();flush()}
@@ -35,6 +38,8 @@ if(gate&&(awId||gaId)){
     if(yes){startTrackers();flush()} else q.length=0;
   });
 }
+
+if(!document.body.classList.contains("lp")) return;
 
 var hm=document.getElementById("heroMedia");
 if(hm){var hv=hm.querySelector("video"),narrow=window.matchMedia("(max-width: 900px), (orientation: portrait)").matches,u=hv&&hv.getAttribute(narrow?"data-m":"data-d");if(u){hv.muted=true;hv.src=u;var hp=hv.play();if(hp&&hp.catch)hp.catch(function(){})}}
