@@ -418,6 +418,8 @@ a.rev-sc:hover{transform:translateY(-2px);border-color:var(--card-line-hi)}
 .rev-dots{display:flex;gap:8px}
 .rev-dots button{width:9px;height:9px;border-radius:50%;border:0;background:#C9D0D8;cursor:pointer;transition:.25s}
 .rev-dots button.active{background:var(--ink);width:26px;border-radius:5px}
+.rev-arrow{flex:none}
+@media(max-width:420px){.rev-ctrls{gap:10px}.rev-dots{flex:0 1 auto;min-width:0;flex-wrap:wrap;justify-content:center;gap:6px}.rev-dots button{flex:none}}
 
 .acc .acc-card{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);padding:32px 24px 26px}
 .acc .acc-card:hover{border-color:rgba(var(--brand-rgb),.6);background:rgba(255,255,255,.09)}
