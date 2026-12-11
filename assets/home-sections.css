@@ -264,7 +264,7 @@ a.town-card:hover .town-go{color:var(--brand-dp);transform:translateX(3px)}
 .qf-opt:hover,.qf-opt:focus-visible{border-color:var(--brand-lt);outline:none}
 .qf-opt.on{border-color:var(--brand);background:rgba(var(--brand-rgb),.14)}
 .qf-ic{display:block;width:100%;color:rgba(255,255,255,.55);margin-bottom:6px}
-.qf-ic svg{display:block;width:100%;height:auto;max-height:76px}
+.qf-ic svg{display:block;width:100%;height:auto;max-height:76px;max-width:128px;margin:0 auto}
 .qf-ic .hi{stroke:var(--brand);fill:rgba(var(--brand-rgb),.18)}
 .qf-name{font-family:var(--display);font-weight:800;font-size:1.02rem}
 .qf-desc{color:var(--on-ink-2);font-size:.86rem}
