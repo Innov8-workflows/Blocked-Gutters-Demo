@@ -65,6 +65,7 @@ function renderDetails(){
     +field("qfTown","Town or city",'name="address-level2" autocomplete="address-level2"')+'</fieldset>'
     +field("qfPhone","Phone",'name="tel" type="tel" autocomplete="tel" inputmode="tel" pattern="[+]?[0-9 ]{10,15}"')
     +field("qfEmail","Email",'name="email" type="email" autocomplete="email"')
+    +'<input type="checkbox" name="botcheck" id="qfBot" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">'
     +'<p class="qf-err" id="qfErr" hidden>Please fill in every field, with a valid postcode, phone number and email.</p>'
     +'<div class="qf-nav">'+back(4)+'<span class="qf-send"><button type="submit" class="btn btn-brand" value="whatsapp" data-track="whatsapp">Send by WhatsApp</button><button type="submit" class="btn qf-mail" value="email" data-track="email">Send by email</button></span></div></form>';
   wireBack();
@@ -72,7 +73,7 @@ function renderDetails(){
   pc.onblur=function(){ if(!pc.value.trim()) return; pc.value=postcode(pc.value); var pre=(pc.value.match(/^[A-Z]+/)||[""])[0], off=pre&&pre!==a.id; note.hidden=!off; if(off) note.textContent="This postcode doesn't start with "+a.id+" ("+a.town+"). Please double check it, and we'll confirm we cover your area." };
   form.onsubmit=function(e){
     e.preventDefault();
-    var ok=true; each("#qfForm input",function(i){var good=i.value.trim()&&i.checkValidity(); i.classList.toggle("bad",!good); if(!good) ok=false});
+    var ok=true; each("#qfForm input:not([name=botcheck])",function(i){var good=i.value.trim()&&i.checkValidity(); i.classList.toggle("bad",!good); if(!good) ok=false});
     document.getElementById("qfErr").hidden=ok; if(!ok) return;
     var v=function(id){return document.getElementById(id).value.trim()};
     send({name:v("qfName"),address:[v("qfLine1"),v("qfTown"),postcode(v("qfPc"))].join(", "),phone:v("qfPhone"),email:v("qfEmail")}, e.submitter&&e.submitter.value==="email"?"email":"whatsapp", e.submitter);
@@ -85,12 +86,14 @@ function send(b,channel,btn){
   var msg="Hi "+D.owner+", I'd like a quote, from the quote form on your website"+(D.from?" ("+D.from+")":"")+".\n\n"+lines.join("\n");
   var ad=clickIds();
   if(window.bgAdsLead&&!sent){sent=true;try{window.bgAdsLead({service:s.name,channel:channel,email:b.email,phone:b.phone})}catch(e){}}
+
+  if(window.bgLead&&!logged){logged=true;try{window.bgLead({type:"Quote form",name:b.name,phone:b.phone,email:b.email,service:s.name,area:a.id+", "+a.town+" ("+b.address+")",details:["Property: "+p.name,"Also on the property: "+extras,"Sent by: "+(channel==="email"?"email":"WhatsApp")].join(" | "),source:D.from||(location.pathname.indexOf("/contact")>-1?"contact page form":"quote form"),botcheck:(document.getElementById("qfBot")||{}).checked?"bot":""})}catch(e){}}
   var next=s.id==="gutter"?"with your fixed quote":"about your quote";
   var subject="Quote request: "+s.name+", "+p.name+", "+a.id;
   var mailto="mailto:"+MAILS.join(",")+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(msg);
   if(channel==="email"&&KEYS.length){
     if(btn){btn.disabled=true;btn.textContent="Sending..."}
-    Promise.all(KEYS.map(function(k){return fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(Object.assign({access_key:k,subject:subject,from_name:"Blocked Gutters website",name:b.name,email:b.email,phone:b.phone,address:b.address,service:s.name,property:p.name,extras:extras,area:a.id+", "+a.town,message:msg},D.from?{page:D.from}:{},ad))}).then(function(r){return r.json()}).then(function(j){if(!j.success) throw new Error("not sent")})}))
+    Promise.all(KEYS.map(function(k){return fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(Object.assign({access_key:k,subject:subject,from_name:"Blocked Gutters website",name:b.name,email:b.email,phone:b.phone,address:b.address,service:s.name,property:p.name,extras:extras,area:a.id+", "+a.town,message:msg},D.from?{page:D.from}:{},(document.getElementById("qfBot")||{}).checked?{botcheck:true}:{},ad))}).then(function(r){return r.json()}).then(function(j){if(!j.success) throw new Error("not sent")})}))
       .then(function(){done(b,"<p class=\"qf-sub\">Your request has been sent. We\'ll come back to you "+next+".</p>")})
       .catch(function(){window.location.href=mailto;done(b,opened("Your email app",mailto,true))});
     return;
@@ -102,10 +105,10 @@ function send(b,channel,btn){
 function opened(app,url,mail){var next=svc().id==="gutter"?"with your fixed quote":"about your quote";return '<p class="qf-sub">'+app+' has opened with your request written out. Press send there and we\'ll come back to you '+next+'.</p><p class="qf-sub">It didn\'t open? <a href="'+url+'"'+(mail?'':' target="_blank" rel="noopener"')+' data-track="'+(mail?"email":"whatsapp")+'">Open it here</a>'+(D.lp?'':', call <a href="tel:'+D.tel+'" data-track="call">'+D.phone+'</a>')+' or email <a href="mailto:'+MAILS[0]+'">'+MAILS[0]+'</a>.</p>'}
 
 function clickIds(){var out={};try{var q=new URLSearchParams(location.search);["gclid","gbraid","wbraid","utm_source","utm_medium","utm_campaign","utm_term","utm_content"].forEach(function(k){var v=q.get(k);if(v)out[k]=String(v).slice(0,200)})}catch(e){}return out}
-var sent=false;
+var sent=false, logged=false;
 function done(b,html){
   host.innerHTML='<div class="qf-price"><h3>'+(html.indexOf("has been sent")>-1?"Thank you, ":"Nearly done, ")+esc(b.name.split(" ")[0]||"")+'</h3>'+html+'<div class="qf-nav qf-nav--stack"><button type="button" class="qf-ghost" id="qfChange">Start again</button></div></div>';
-  document.getElementById("qfChange").onclick=function(){state=fresh();sent=false;go(1+OFF)};
+  document.getElementById("qfChange").onclick=function(){state=fresh();sent=false;logged=false;go(1+OFF)};
 }
 function each(sel,fn){Array.prototype.forEach.call(document.querySelectorAll(sel),fn)}
 render();
