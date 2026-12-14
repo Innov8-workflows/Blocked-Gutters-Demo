@@ -54,6 +54,8 @@ function renderArea(){
   wireBack();
 }
 function postcode(raw){var pc=raw.toUpperCase().replace(/[^A-Z0-9]/g,"");return pc.length>3?pc.slice(0,-3)+" "+pc.slice(-3):pc}
+
+function line1(house,street){return street.toLowerCase().indexOf(house.toLowerCase())===0?street:house+" "+street}
 function field(id,label,attrs){return '<div class="qf-field"><label for="'+id+'">'+label+'</label><input id="'+id+'" '+attrs+' required></div>'}
 function renderDetails(){
   var s=svc(), p=prop(), a=area();
@@ -61,12 +63,13 @@ function renderDetails(){
     +field("qfName","Name",'name="name" autocomplete="name"')
     +'<fieldset class="qf-addr"><legend>Property address</legend>'
     +field("qfPc","Postcode",'name="postal-code" autocomplete="postal-code" autocapitalize="characters" placeholder="e.g. '+a.id+'1 2AB" pattern="[A-Za-z]{1,2}[0-9][A-Za-z0-9]? ?[0-9][A-Za-z]{2}"')+'<p class="qf-warn" id="qfPcNote" hidden></p>'
-    +field("qfLine1","House number or name, and street",'name="address-line1" autocomplete="address-line1"')
+    +field("qfHouse","House number or name",'name="house" autocomplete="off"')
+    +field("qfStreet","Street",'name="address-line1" autocomplete="address-line1" pattern=".*[A-Za-z]{3,}.*" title="The name of your street, for example High Street"')
     +field("qfTown","Town or city",'name="address-level2" autocomplete="address-level2"')+'</fieldset>'
     +field("qfPhone","Phone",'name="tel" type="tel" autocomplete="tel" inputmode="tel" pattern="[+]?[0-9 ]{10,15}"')
     +field("qfEmail","Email",'name="email" type="email" autocomplete="email"')
     +'<input type="checkbox" name="botcheck" id="qfBot" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">'
-    +'<p class="qf-err" id="qfErr" hidden>Please fill in every field, with a valid postcode, phone number and email.</p>'
+    +'<p class="qf-err" id="qfErr" hidden>Please fill in every field, with your street name, a valid postcode, phone number and email.</p>'
     +'<div class="qf-nav">'+back(4)+'<span class="qf-send"><button type="submit" class="btn btn-brand" value="whatsapp" data-track="whatsapp">Send by WhatsApp</button><button type="submit" class="btn qf-mail" value="email" data-track="email">Send by email</button></span></div></form>';
   wireBack();
   var form=document.getElementById("qfForm"), pc=document.getElementById("qfPc"), note=document.getElementById("qfPcNote");
@@ -76,7 +79,7 @@ function renderDetails(){
     var ok=true; each("#qfForm input:not([name=botcheck])",function(i){var good=i.value.trim()&&i.checkValidity(); i.classList.toggle("bad",!good); if(!good) ok=false});
     document.getElementById("qfErr").hidden=ok; if(!ok) return;
     var v=function(id){return document.getElementById(id).value.trim()};
-    send({name:v("qfName"),address:[v("qfLine1"),v("qfTown"),postcode(v("qfPc"))].join(", "),phone:v("qfPhone"),email:v("qfEmail")}, e.submitter&&e.submitter.value==="email"?"email":"whatsapp", e.submitter);
+    send({name:v("qfName"),address:[line1(v("qfHouse"),v("qfStreet")),v("qfTown"),postcode(v("qfPc"))].join(", "),phone:v("qfPhone"),email:v("qfEmail")}, e.submitter&&e.submitter.value==="email"?"email":"whatsapp", e.submitter);
   };
 }
 
