@@ -22,6 +22,7 @@ function icon(id){
   else if(id==="commercial") g='<rect x="22" y="24" width="76" height="40" class="hi" /><path d="M22 36 H98" /><rect x="30" y="42" width="24" height="14" /><rect x="66" y="42" width="24" height="14" /><rect x="55" y="46" width="10" height="18" />';
   else if(id==="conservatory") g=house(22,42,32)+'<path d="M64 46 L80 36 L96 46" /><rect x="64" y="46" width="32" height="18" class="hi" />';
   else if(id==="loft") g=house(34,52,28)+'<rect x="52" y="22" width="16" height="12" class="hi" />';
+  else if(id==="none") g=house(38,44,34);
   else if(id==="garage") g=house(18,44,32)+'<rect x="66" y="42" width="36" height="22" class="hi" /><path d="M72 50 H96 M72 56 H96" />';
   else if(id==="gutter") g=house(34,52,30)+'<path d="M30 34 H90" class="hi" /><path d="M88 34 V64" class="hi" />';
   else if(id==="roof") g='<path d="M26 40 L60 14 L94 40 Z" class="hi" /><rect x="34" y="40" width="52" height="24" /><rect x="55" y="48" width="10" height="16" />';
@@ -44,8 +45,8 @@ function renderProperty(){
   wireBack();
 }
 function renderAddons(){
-  host.innerHTML='<h3>Any of these on the property?</h3><p class="qf-sub">Tap any that apply, or skip if there are none.</p>'+opts(ADDONS,function(o){return state.addons.indexOf(o.id)>-1})+'<div class="qf-nav">'+back(2)+'<button type="button" class="btn btn-brand" id="qfNext">'+(state.addons.length?"Continue":"None, continue")+'</button></div>';
-  each(".qf-opt",function(b){b.onclick=function(){var id=b.dataset.id,i=state.addons.indexOf(id); if(i>-1) state.addons.splice(i,1); else state.addons.push(id); render()}});
+  host.innerHTML='<h3>Any of these on the property?</h3><p class="qf-sub">Tap any that apply, or skip if there are none.</p>'+opts(ADDONS.concat([{id:"none",name:"None",desc:"None of these, carry on"}]),function(o){return state.addons.indexOf(o.id)>-1})+'<div class="qf-nav">'+back(2)+'<button type="button" class="btn btn-brand" id="qfNext">'+(state.addons.length?"Continue":"None, continue")+'</button></div>';
+  each(".qf-opt",function(b){b.onclick=function(){var id=b.dataset.id,i=state.addons.indexOf(id); if(id==="none"){state.addons=[];go(4);return} if(i>-1) state.addons.splice(i,1); else state.addons.push(id); render()}});
   wireBack(); document.getElementById("qfNext").onclick=function(){go(4)};
 }
 function renderArea(){
