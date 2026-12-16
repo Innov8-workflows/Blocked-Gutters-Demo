@@ -47,7 +47,7 @@
 .lp-film-badge{position:absolute;top:12px;left:12px;z-index:1;padding:6px 12px;border-radius:999px;background:rgba(17,17,17,.72);color:#fff;font-family:var(--display);font-weight:800;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase}
 .lp-film figcaption b{display:block;font-family:var(--display);font-weight:800;font-size:1.35rem;line-height:1.2;color:var(--ink)}
 .lp-film figcaption span{display:block;margin-top:8px;color:var(--muted)}
-.lp-roofwork{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px;align-items:start}
+.lp-roofwork{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
 .lp-pair{border-radius:var(--r-lg);overflow:hidden;width:100%;margin-top:0}
 .lp .ba-tag{font-size:.8rem}
 .lp-photos{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
@@ -102,7 +102,6 @@
   .lp-roofwork{grid-template-columns:1fr}
   .lp-film{grid-template-columns:1fr;gap:12px}
   .lp-about{grid-template-columns:1fr;gap:22px}
-  .lp-pair{max-width:300px;margin:0 auto;aspect-ratio:3/4!important}
 }
 @media(max-width:600px){
   .lp-rate{display:none}
